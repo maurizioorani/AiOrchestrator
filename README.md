@@ -15,6 +15,14 @@
   <img alt="Status" height="28" src="https://img.shields.io/badge/Status-early%20release%20·%20feedback%20welcome-D97706?style=for-the-badge" />
 </p>
 
+> [!WARNING]
+> **Known issue in the 1.3.3 installer: Generate crashes on some PCs.** On some computers AI Orchestrator closes as soon as you press **Generate** (Windows reports an error in `MSVCP140.dll`). The installer ships an older Visual C++ runtime than the GPU engine needs. A corrected installer is on its way.
+>
+> **Fix it now (2 minutes):**
+> 1. Close AI Orchestrator and install the latest **Microsoft Visual C++ Redistributable (x64)** from Microsoft: <https://aka.ms/vs/17/release/vc_redist.x64.exe>.
+> 2. Open `%LOCALAPPDATA%\Programs\AIOrchestrator` and delete these six files: `msvcp140.dll`, `msvcp140_1.dll`, `msvcp140_2.dll`, `msvcp140_atomic_wait.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`.
+> 3. Start AI Orchestrator again. It now uses the up-to-date runtime installed by Windows.
+
 <p align="center">
   <img src="assets/readme_1.jpg" alt="AI Orchestrator main window" width="92%" />
 </p>
