@@ -36,7 +36,7 @@ Then take what you like into your DAW and make it yours. The final musical decis
 
 ## Hear it
 
-Eight arrangements straight out of AI Orchestrator, with **no editing and no plug-ins**. In the last three, only the levels of a few tracks were adjusted.
+Eight arrangements straight out of AI Orchestrator, with **no editing and no plug-ins**. In the Rock demo and the last three, only the levels of a few tracks were adjusted.
 
 | | Style | Ensemble | Listen | MIDI |
 | :--- | :--- | :--- | :---: | :---: |
