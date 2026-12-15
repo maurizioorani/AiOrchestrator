@@ -45,17 +45,75 @@ Six arrangements straight out of AI Orchestrator, with **no editing and no plug-
 | **Cinematic** | Film · 92 BPM | Piano, bass, guitar, violin, flute, pad, drums, choir | [▶ MP3](assets/audio/demo_cinematic.mp3) · [MP4](assets/audio/demo_cinematic.mp4) | [.mid](assets/demo_cinematic.mid) |
 | **Romantic Pop** | Pop · 93 BPM | Piano, bass, clean guitar, strings, flute, pad, drums, guitar answers, voices | [▶ MP3](assets/audio/demo_romantic_pop.mp3) · [MP4](assets/audio/demo_romantic_pop.mp4) | [.mid](assets/demo_romantic_pop.mid) |
 | **Pop with Horn** | Pop · 96 BPM | Piano, bass, clean guitar, slow strings, French horn, pad, drums, guitar answers, voices | [▶ MP3](assets/audio/demo_pop_horn.mp3) · [MP4](assets/audio/demo_pop_horn.mp4) | [.mid](assets/demo_pop_horn.mid) |
-| **Electronic House** | Electronic · 128 BPM | Poly synth, synth bass, muted guitar, synth strings, square and saw leads, electronic drums | [▶ MP3](assets/audio/demo_electronic_house.mp3) · [MP4](assets/audio/demo_electronic_house.mp4) | [.mid](assets/demo_electronic_house.mid) |
+| **Electronic House (earlier demo)** | Electronic · 128 BPM | Poly synth, synth bass, muted guitar, synth strings, square and saw leads, electronic drums | [▶ MP3](assets/audio/demo_electronic_house.mp3) · [MP4](assets/audio/demo_electronic_house.mp4) | [.mid](assets/demo_electronic_house.mid) |
 
 ---
 
-## New in 1.2
+## What's new in AI Orchestrator 1.3.3
+
+Save a session as an **.aio project**, compare two takes at the same beat and control how much melody the band plays. All ten Electronic / House styles have revised arrangements.
+
+[Download for Windows](https://github.com/maurizioorani/AiOrchestrator/releases/latest) &middot; [Italian guide](LEGGIMI-1.3.md)
+
+### Save and reopen projects
+
+Use **Ctrl+S** to save an **.aio** project, **Ctrl+Shift+S** to save a copy and **Ctrl+O** to reopen one. Finish or cancel generation and close Edit Chords first. Save before starting a fresh set of takes. There is no autosave.
+
+A project stores the available takes, active take, MIDI events, instrument choices, locks, mixer levels, mute and solo states, markers, applied chords, imported melody, generation settings and export options. Playback starts stopped when you reopen it. The SoundFont, model files, comparison slot assignments and undo history stay outside the project. Use **Export MIDI** to take the music into a DAW.
+
+### Control melody and tempo
+
+**Melodic Density** works in every genre. Drag the upper-left knob vertically from 0% to 100%, or use the mouse wheel for five-point steps. Hold Shift for one-point steps. Ctrl+click restores **Auto**. The project saves this setting. Use **Generate** or **Regenerate** to hear the change.
+
+In Electronic / House, Auto follows the subgenre and leaves room for an imported melody. In other genres, Auto preserves the original arrangement. Lower values reduce generated melodic figures while keeping bass, drums, locked parts and imported melodies intact.
+
+**Tempo under Generate.** The recessed BPM field to the left of Speed shows the base tempo. Choose a genre and feel for a suggested starting tempo, or open a project to use the saved value. Drag the BPM value up or right to increase it, down or left to decrease it. Type a value from 60 to 180 and press Enter, or click the arrows to change it by one BPM at a time. Hold an arrow to repeat. Escape cancels an edit. Changing BPM updates the takes without rewriting the notes. Speed remains a separate playback multiplier. While Link follows a DAW, the field shows the host tempo and manual controls are disabled.
+
+### Electronic / House
+
+The new arrangements use shorter motifs and leave room for the rhythm section. UK Garage puts the syncopated bass and two-step beat up front. Deep House replaces the square lead with FM electric piano. Piano House, Melodic Techno, Electro Breaks, Euphoric / Progressive, Trance, Techno, Drum & Bass and Synthwave each have their own timing and phrasing. The engine can leave an enabled part silent. It no longer adds automatic choir and guitar counter-lines in these styles.
+
+The following examples apply to Electronic / House.
+
+| Setting | What to expect |
+| --- | --- |
+| Auto | Uses the subgenre default and leaves space for an imported melody. |
+| 0% | Omits generated synth hooks and arpeggios. Bass, chords and drums can still play. |
+| 25% / 50% | Short, sparse phrases or a more balanced lead. |
+| 75% / 100% | Longer or more frequent melodic phrases. |
+
+The percentage controls phrasing, so 50% does not mean exactly half the notes.
+
+### Compare two takes without losing the beat
+
+Open **Project > Open project** (Ctrl+O) and choose [UK_Garage.aio](Compare131/UK_Garage.aio) or [Deep_House.aio](Compare131/Deep_House.aio) from the installed **Compare131** folder. Press Play, then **F7** during bar 9 or later. Take A plays the earlier arrangement. Take B plays the revised version. Each pair uses the same seed, tempo, chords and song structure. The ten projects cover all Electronic / House subgenres.
+
+| Compare A/B | Shortcut |
+| --- | --- |
+| Select A (initially Take 1) | F5 |
+| Select B (initially Take 2) | F6 |
+| Switch at the current beat | F7 |
+| Return to normal playback | F8 |
+
+Use **Assign A** and **Assign B** to compare any two ready takes. Each keeps its own mix. Comparison pauses automatic take switching. Sustained notes restart their attack when you switch. The slots refer to the current takes, so use **Save project as** before experimenting with the examples. Regeneration always uses the current engine.
+
+### MIDI import, mixer and export
+
+- **Preview before importing.** Choose a track and channel, then double-click or press **Preview**. Playback begins near its first note. Use **Stop**, **Import** or **Cancel**. This works for melodies and guide parts. Mixed-channel files keep melodic parts separate from drums. Notes crossing the 128-bar limit end at the boundary.
+- **Per-take mix.** Switch takes without losing volume, mute or solo settings. Regeneration matches parts by role and name when tracks change order.
+- **Export Options.** Choose all tracks, audible tracks following Mute and Solo, or solo tracks only. These filters apply to full MIDI saves and drag-and-drop. Link continues to receive all instrumental parts. Section markers and the chord track have separate switches. Turn off the chord track to omit its playable reference notes.
+- **Engine status.** Standby is normal at startup. The models load on demand. The app reports whether the band and piano models are loaded and indicates procedural fallback.
+
+<details>
+<summary>Earlier releases</summary>
+
+**Version 1.2**
 
 - **A better pianist.** The pianist model was retrained with more data: new piano parts written by the author for pop, ballad, gospel, dance, blues, jazz, cinematic and house, plus its own **rock** piano style, used in rock takes.
 
----
 
-## New in 1.1
+
+**Version 1.1**
 
 1. **Drag & drop into your DAW.** Drag a track's **MID** button, or the **Export MIDI** button for the whole arrangement, straight onto a track in Cubase, Studio One, Reaper, FL Studio or Ableton. A plain click still opens the save dialog.
 2. **Rewrite only the bars that don't work.** Right-click a track in the timeline and rewrite just 4 bars, 8 bars or a whole section of it. Everything before and after stays exactly as it was. Undo is always one click away.
@@ -68,6 +126,8 @@ Six arrangements straight out of AI Orchestrator, with **no editing and no plug-
 
    Libraries map these controllers differently, so check your library's manual and adjust it if needed.
 7. **Reshape a part in one click.** Make it sparser, turn it into long pad-like notes, make it shorter and more rhythmic, or move it into another register. No cleaning up note by note in the DAW.
+
+</details>
 
 ---
 
@@ -103,7 +163,7 @@ The goal is not just to generate notes, but to *arrange* them the way a careful 
 - **Performance data included:** notes, CC1, CC11, sustain pedal and pitch bend, with the groove and articulation options you chose. Mixer CCs (volume, pan, reverb) are not sent unless you turn them on, so your DAW mix stays as you set it.
 - **Starts the app for you.** Open the plugin window and AI Orchestrator starts if it isn't running; **Open AI Orchestrator** brings it to the front.
 
-**Install.** Tick *AI Orchestrator Link* in the installer: the plugin goes into your user VST3 folder (`%LOCALAPPDATA%\Programs\Common\VST3`). It is also available as a separate zip in the release: copy `AIOrchestratorLink.vst3` into your VST3 folder. Then rescan plugins in your DAW.
+**Install.** Tick *AI Orchestrator Link* in the installer: the plugin goes into your user VST3 folder (`%LOCALAPPDATA%\Programs\Common\VST3`). If you have the separate plugin zip, copy `AIOrchestratorLink.vst3` into your VST3 folder. Then rescan plugins in your DAW.
 
 **Use it.**
 - **Cubase:** load the Link as an instrument; create a MIDI track with input *AI Orchestrator Link – MIDI Out* and output your instrument, and turn on monitoring.
@@ -121,7 +181,10 @@ Windows only, VST3, 64-bit.
 **Genres.** Pop · Rock · Jazz · Blues · Electronic / House · Cinematic / Film · Ambient, with about 50 moods and feels, from *Romantic Ballad* to *Bossa Nova*, *Deep House* and *Epic Adventure*.
 
 **Simple, musical controls.**
-- **TEMPO** and **KEY**, with an interactive circle of fifths.
+
+- **Melodic Density** adjusts generated phrases in every genre.
+- **BPM** sets the song tempo below Generate. **Speed** adjusts playback independently.
+- **Key** opens an interactive circle of fifths.
 - **CREATIVITY:** from safe and polished to bolder and more adventurous.
 - **HARMONY:** from simple triads to richer, jazzier colours.
 - Seven scales and up to nine instruments: drums, bass, piano/keys, guitar, strings, brass/winds, synth, guitar answers and choir.
@@ -133,6 +196,9 @@ Windows only, VST3, 64-bit.
 </p>
 
 **Workflow.**
+
+- **Projects** save takes, mixes and settings in a single .aio file.
+- **Compare A/B** switches between takes at the current beat.
 - Multi-track timeline with instrument choice, volume, mute, solo and lock for every part.
 - **Regenerate unlocked tracks:** keep the parts you like and rewrite the rest, with Undo.
 - **Right-click menu on every track:**
@@ -151,7 +217,7 @@ Windows only, VST3, 64-bit.
 ## Getting the most out of it
 
 1. **Start from the harmony.** Open **Edit chords…**, try **New ideas** a few times, and pick a progression you like before generating.
-2. **Mix and match takes.** Lock the parts you like from different takes and regenerate the rest.
+2. **Compare takes.** Use F7 to switch between two takes. Lock your favourite parts in the selected take and regenerate the rest.
 3. **Less is often more.** A ballad with piano, bass, strings and pad can sound better than a full band.
 4. **Choose the right sounds.** Upright bass and vibraphone for jazz, nylon guitar for ballads, choir and flute for film.
 5. **Fix, don't restart.** If one fill or one phrase is wrong, right-click it and rewrite just those bars instead of generating a new take.
@@ -223,7 +289,7 @@ Updates will be published in the [Releases](https://github.com/maurizioorani/AiO
 | **System** | Windows 10, 64-bit | Windows 11, 64-bit |
 | **Graphics** | Not required: runs on the CPU, more slowly | NVIDIA GeForce RTX with an up-to-date driver |
 | **Memory** | 8 GB RAM | 16 GB RAM |
-| **Disk** | about 2 GB | SSD |
+| **Disk** | about 2.2 GB for the app, plus space for the installer and your projects | SSD |
 
 No other software to install and no internet connection needed.
 
@@ -232,8 +298,8 @@ No other software to install and no internet connection needed.
 ## Get started
 
 1. Download **AIOrchestrator-Setup** from the [latest release](https://github.com/maurizioorani/AiOrchestrator/releases/latest) and run it. No administrator rights are needed.
-2. If Windows SmartScreen warns about an unrecognised app, click **More info → Run anyway**. The installer is not code-signed yet.
-3. Open **AI Orchestrator**, wait for **AI ENGINE READY**, choose your genre and mood, and press **GENERATE**.
+2. Check that the installer came from the official release page. The installer is unsigned.
+3. Open **AI Orchestrator**, choose your genre and mood, and press **GENERATE**.
 
 ---
 
