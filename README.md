@@ -36,10 +36,11 @@ Then take what you like into your DAW and make it yours. The final musical decis
 
 ## Hear it
 
-Seven arrangements straight out of AI Orchestrator, with **no editing and no plug-ins**. In the last three, only the levels of a few tracks were adjusted.
+Eight arrangements straight out of AI Orchestrator, with **no editing and no plug-ins**. In the last three, only the levels of a few tracks were adjusted.
 
 | | Style | Ensemble | Listen | MIDI |
 | :--- | :--- | :--- | :---: | :---: |
+| **Rock** | Rock · 128 BPM | Piano, pick bass, distortion guitar, strings, trumpet, rock organ, drums, guitar answers | [▶ MP3](assets/audio/demo_rock.mp3) · [MP4](assets/audio/demo_rock.mp4) | [.mid](assets/demo_rock.mid) |
 | **Nylon Ballad** | Pop · 86 BPM | Rhodes, electric bass, nylon guitar, slow strings, French horn, pad, drums, guitar answers, voices | [▶ MP3](assets/audio/demo_nylon_ballad.mp3) · [MP4](assets/audio/demo_nylon_ballad.mp4) | [.mid](assets/demo_nylon_ballad.mid) |
 | **Pop Ballad** | Pop · 91 BPM | Piano, bass, nylon guitar, strings, trumpet, pad, drums, voices | [▶ MP3](assets/audio/demo1.mp3) · [MP4](assets/audio/demo1.mp4) | [.mid](assets/demo1.mid) |
 | **Jazz** | Jazz · 140 BPM | Piano, upright bass, jazz guitar, strings, trumpet, vibraphone, brushes | [▶ MP3](assets/audio/demo_jazz.mp3) · [MP4](assets/audio/demo_jazz.mp4) | [.mid](assets/demo_jazz.mid) |
