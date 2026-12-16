@@ -2,45 +2,133 @@
   <img src="assets/aiorchestrator_logo.png" alt="AI Orchestrator logo" width="110" />
 </p>
 
-<h1 align="center">AI Orchestrator</h1>
+<h1 align="center">AI Orchestrator 1.5</h1>
 
 <p align="center">
-  <strong>An AI arranging assistant for Windows, to spark ideas for your songs.</strong><br/>
-  Choose a genre and a mood, and get a full multi-track arrangement to listen to, explore and take into your own music.
+  <strong>A local AI arranging studio for Windows — built to spark musical ideas, not loops.</strong><br/>
+  Pick a genre, mood, or your own chords and melody, and hear four genuinely different multi-track arrangements come to life in seconds.
 </p>
 
 <p align="center">
-  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
+  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-v1.5%20·%20Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
   &nbsp;
-  <img alt="Status" height="28" src="https://img.shields.io/badge/Status-early%20release%20·%20feedback%20welcome-D97706?style=for-the-badge" />
+  <img alt="Engine" height="28" src="https://img.shields.io/badge/Engine-Native%20C%2B%2B%20%2B%20CUDA-16A34A?style=for-the-badge" />
+  &nbsp;
+  <img alt="Status" height="28" src="https://img.shields.io/badge/100%25%20Local-No%20Cloud%20·%20No%20Subscription-D97706?style=for-the-badge" />
 </p>
 
 <p align="center">
-  <img src="assets/readme_1.jpg" alt="AI Orchestrator main window" width="92%" />
+  <img src="assets/readme_hero_15.jpg" alt="AI Orchestrator 1.5 Dark Studio overview — Main Studio, Progression Editor & Piano Roll" width="96%" />
 </p>
+
+---
 
 ## Why it exists
 
-AI Orchestrator is meant to be a **source of ideas**, not a replacement for musicians, arrangers or your own creativity.
+AI Orchestrator is an **AI orchestration experiment** designed to be a **source of ideas**, not a replacement for musicians, arrangers, or your own creativity.
 
-Think of it as a bandmate who never gets tired of saying *"what if we tried this?"*. Use it to:
+Think of it as a session band that never gets tired of saying *"what if we tried this?"*. Use it to:
 
-- hear how your chords might sound with a full band or an orchestra;
-- find a groove, a bass line or a counter-melody you hadn't thought of;
-- get past a blank page and start sketching;
-- study how parts can fit together in different genres.
+- hear how your chord progression or melody sounds with a full band or orchestra;
+- discover a groove, bass line, voicing, or counter-melody you hadn't thought of;
+- get past a blank page and sketch complete song forms in seconds;
+- study how instruments interact across genres, then drag the MIDI straight into your DAW and make it yours.
 
-Then take what you like into your DAW and make it yours. The final musical decisions are, and should stay, yours.
+---
+
+## What's New in AI Orchestrator 1.5
+
+Version 1.5 is our biggest leap forward, centered around **two major pillars**:
+
+### 1. A More Creative Hybrid & Deterministic Arranging Engine
+We rebuilt the arranging rules and sampling pipeline so that **Take 1 through Take 4 no longer feel like minor variations of the same blueprint** — they play like four different session bands interpreting your idea, while keeping the exact same lightweight local footprint (zero extra RAM or VRAM):
+
+- **Orthogonal Take Profiles:** Each of the four takes carries its own musical identity across temperature spread, phrasing density, register voicing, and song form — moving from tight, studio-clean takes to bolder, more adventurous arrangements.
+- **Anti-Repetition Neural Sampling:** Both the Band and Pianist transformers use a lightweight pitch repetition penalty and wider nucleus sampling, preventing monotonous loops without sacrificing harmonic coherence.
+- **Elastic Section Evolution:** Repeated sections (*Verse 2*, *Chorus 2*, *Final Chorus*) keep their opening bars recognizable while letting the AI evolve the second half, builds, and phrase endings fresh.
+- **Living 4-Bar Drum Phrasing:** Drums now breathe in **4-bar musical phrases** with free 4th-bar turnaround fills, while a softened drum guard-rail lets syncopated 16th-note kicks and natural fills survive intact.
+- **Broader Harmony & Functional Reharmonization:** Expanded progression pool rotation plus subtle take-level functional substitutions so familiar chord archetypes voice and resolve differently from take to take.
+- **Compose One Instrument at a Time (`+ SINGLE INSTRUMENT`):** Build an arrangement layer-by-layer — even starting from an empty project following your **Edit chords…** progression — or add extra orchestral strings, woodwinds, brass, guitars, keys, mallets, voices, or bass onto any generated take, harmonized by the neural engine and shaped by your chosen articulation (*Strum / Rhythm*, *Arpeggio*, *Answers / Fills*, *Counter-Melody*, *Harmonic Calls*, *Sustained / Pad*, or *Bass Groove*).
+- **Natural Two-Hand Piano Inversions:** Fast Rock, Pop, and Funk chord comping automatically folds unrealistic octave leaps into smooth 1st/2nd inversions within a playable human hand span while leaving single-note melodic runs, flourishes, and arpeggios 100% untouched.
+- **Genre-by-Genre Musical Upgrades:**
+  - **Jazz:** **4 distinct Jazz Piano comping styles** across takes (*Bill Evans* rootless A/B voicings, *Red Garland* syncopated offbeat stabs, *McCoy Tyner* open quartal stacks, *Wynton Kelly / Bud Powell* bebop bounce, plus *Jobim Bossa* & *Ballad*), 5 ride-cymbal phrasings, kick bombs, 4-bar turnaround fills, walking-bass skip-beat pickups, melodic vibraphone ripples, and 4 horn arranging styles.
+  - **Electronic / House:** **3–4 bass grooves per subgenre** (*Deep House, Melodic Techno, Techno, Progressive, Trance*) with per-take rotation, **4 chord-stab rhythms**, **6 unlocked pad gate patterns**, and **10 arpeggio figures** (including Acid 303, Berlin-school polyrhythms, and euphoric offbeat plucks).
+  - **Rock:** Combinatorial drum engine (**4 kick phrases × 3 hi-hat/ride articulations × variable ghost-note cells**) so every take locks into a different pocket.
+  - **Funk & Disco:** Expanded to **8 distinct pockets** (3 separate Disco grooves for Verse/Chorus contrast, Acid-Jazz/Jamiroquai bounce, Nu-Disco, and Chic-style strut).
+  - **Cinematic / Film:** Expanded multi-section cinematic forms, elastic chorus/finale builds, wider orchestral register spread, and subtle take-level reharmonization.
+  - **Blues & Ambient:** Full per-take feel rotation across *Texas, Boogie, Jazz-Blues, Chicago, Slow* and *Calm, Sunrise, Space, Dark, Loops*, plus expanded multi-section forms for Classical, Baroque, and Ambient.
+
+### 2. Modern Dark Studio 1.5 Restyling & Built-In Editing Suite
+The entire interface has been redesigned from the ground up into a **modern, resizable Dark Studio workspace**:
+
+- **Obsidian Dark Studio Theme:** Clean slate-obsidian panels, rounded cards, glowing LED rotary knobs (with double-click numeric entry), high-contrast owner-drawn buttons, and native Windows 10/11 dark-mode controls across every window.
+- **Unified Hardware Transport Plate & Interactive LED LCD:** Logic-style top console plate fusing the Blue-LED LCD (**Bar · Beat · Div**, **Time**, **BPM** with vertical drag / double-click inline entry, clickable **Time Signature** `4/4, 3/4, 6/8, 2/4, 5/4, 7/8`, and live **Section & Chord**) directly above **`PLAY` · `PAUSE` · `STOP` · `This take / All takes`**.
+- **Sidebar-Free Wide Timeline & Dynamic `GENERATE SONG` / `REGENERATE`:** The entire left sidebar has been eliminated so the multi-track timeline stretches wide across the studio. **`GENERATE SONG`** (emerald) automatically switches to **`REGENERATE`** (amber, matching the padlock icon) whenever you lock one or more tracks — building 4 full-band takes around your locked parts. Every track lane also includes a one-click **Trash (`🗑`)** delete button.
+- **Built-In Dark Studio Piano Roll & MIDI CC Pencil Editor:** Double-click any track (or click **`EDIT`**) to edit notes, lengths, and velocities, plus switch the bottom controller lane (`VEL ▾`) to **CC11 Expression, CC1 Modulation, CC64 Sustain, CC7 Volume, CC10 Pan, CC91 Reverb, or CC93 Chorus** and draw smooth curves freehand with the **Pencil tool** (or straight ramps with `Shift+Drag`).
+- **Dark Studio Progression Editor:** Redesigned dark chord pads, dark interactive Circle of Fifths, split-bar chord editing (multiple passing chords per bar), and a draggable section timeline.
+- **Perceptual Audio Faders, Balanced Rock/Keys Mix & Clean MIDI/CC Stop:** Logarithmic master & per-track volume tapers, balanced keyboard/organ studio levels, and a full MIDI/CC panic stop (`CC64` sustain off, `CC120` All Sound Off, `CC123` All Notes Off, pitch wheel reset) so notes and pedals never hang.
+
+---
+
+## Inside the Studio — Producer Workflow Guide
+
+### Main Studio Window
+
+<p align="center">
+  <img src="assets/readme_main_15.png" alt="AI Orchestrator 1.5 Main Studio Window" width="94%" />
+</p>
+
+Everything you need to go from a blank idea to a multi-track arrangement is laid out in one view:
+
+- **Song Controls & Rotary Knobs:** Choose from curated genres (*Pop, Rock, Jazz, Blues, Electronic / House, Cinematic / Film, Ambient*), ~50 moods/feels, 7 scales, and song lengths from 4 to 128 bars. Dial in **Melodic Density**, **Key** (interactive Circle of Fifths), **Creativity** (from studio-safe to bold runs), and **Harmony** (from clean triads to rich extensions & passing chords). Double-click any knob readout to type an exact value.
+- **Two Clear Composition Workflows (`GENERATE SONG` / `REGENERATE` vs `+ SINGLE INSTRUMENT`):** Press **`GENERATE SONG`** (emerald) to compose four complete multi-track takes (`T1`–`T4`) at once using the checked **`INSTRUMENTS FOR GENERATE SONG`**, or click **`+ SINGLE INSTRUMENT`** (cyan) right beside it to compose one instrument at a time with your chosen articulation — even starting from a blank project following your **Edit chords…** progression. Lock any track (`🔒`) you love and `GENERATE SONG` automatically turns into amber **`REGENERATE`**, orchestrating 4 full-band takes around your locked parts. Use **Compare A/B** (`F5`–`F8`) to switch takes seamlessly on the exact same beat.
+- **Multi-Track Mixer, Per-Track Delete & Live Editing:** Each track lane lets you swap GM instruments/drum kits, adjust perceptual volume faders, **Mute (`M`)**, **Solo (`S`)**, **Lock (`🔒`)**, open the **Piano Roll (`EDIT`)**, drag/save **`MID`**, or remove unwanted tracks in one click with the **Trash (`🗑`)** icon.
+- **Layering with `+ SINGLE INSTRUMENT`:** Need a French Horn counter-melody, a legato String Ensemble pad, or a plucked Nylon Guitar arpeggio? Click **`+ SINGLE INSTRUMENT`** next to `GENERATE SONG`, pick the instrument and articulation, and the neural engine arranges it in harmony with your existing tracks or chord progression.
+- **Right-Click Track Power Tools:** Right-click any track on the timeline to **rewrite just 4 bars, 8 bars, or a single section**, **reshape density/register/note length** in one click, or **replace a track with your own MIDI part** (for example, drop in your own bass line and the kick drum locks to it).
+- **Import Melody (`.mid`):** Drop in a single-track melody MIDI file — AI Orchestrator auto-detects the key, analyzes the chord structure across verses and choruses, and arranges a full band around your vocal or lead line.
+- **Real-Time Groove Engine:** Switch between *As played*, *Tight*, *Laid-back*, *Pushed*, and *Live drummer* to shift the micro-timing pocket of drums, bass, and comping instantaneously in both playback and MIDI export.
+- **DAW-Ready Export & Drag-and-Drop:** Drag any track's **`MID`** button — or **`Export MIDI`** for the full arrangement — straight into Cubase, Studio One, Reaper, FL Studio, or Ableton. Export **Options** include section markers, a dedicated chord track, **CC1 dynamics curves** for orchestral sample libraries, and long/short or keyswitch articulations.
+- **Projects (`.aio`) & Custom SoundFonts (`.sf2`):** Save complete sessions (all 4 takes, mixes, locks, chords, imported melody, and settings) with `Ctrl+S` / `Ctrl+O`, and set your favorite `.sf2` bank as your persistent **Default SF2**.
+
+---
+
+### Built-In Piano Roll Editor
+
+<p align="center">
+  <img src="assets/readme_pianoroll_15.png" alt="AI Orchestrator 1.5 Piano Roll Editor" width="94%" />
+</p>
+
+Open the **Piano Roll Editor** by double-clicking any track or pressing its **`EDIT`** button to fine-tune an AI part before exporting to your DAW:
+
+- **Direct Note Editing:** Double-click to add or delete notes, drag notes to move pitch/timing (with live audio preview), drag the right edge to resize duration, or box-select multiple notes to move/transpose them together.
+- **MIDI CC Curve Editor & Freehand Pencil Tool:** Click the controller pill (`VEL ▾`) in the bottom-left lane to switch between **Velocity**, **CC11 (Expression)**, **CC1 (Modulation)**, **CC64 (Sustain Pedal)**, **CC7 (Volume)**, **CC10 (Pan)**, **CC91 (Reverb)**, and **CC93 (Chorus)**. Drag freely with the **Pencil** to draw smooth curves, hold **`Shift+Drag`** for straight linear crescendo/diminuendo ramps, or **right-click** the lane to smooth, clear, or drop in an orchestral arch swell.
+- **DAW-Style Navigation:** Zoom horizontally and vertically (`H-`/`H+`, `V-`/`V+`, or `Ctrl+Wheel` / `Alt+Wheel`), toggle **`Follow ON`** to track or freeze the playhead while editing, pick your grid **Snap** resolution, audition in **Solo**, and step back anytime with **`Undo`** (`Ctrl+Z`).
+- **Glitch-Free Live Sync:** Edits sync cleanly back into the live SoundFont mix without resetting your transport position.
+
+---
+
+### Progression Editor (`Edit chords...`)
+
+<p align="center">
+  <img src="assets/readme_chords_15.png" alt="AI Orchestrator 1.5 Progression Editor" width="94%" />
+</p>
+
+Take complete harmonic control before the band plays a single note:
+
+- **Interactive Circle of Fifths & Chord Colouring:** Click any bar pad and pick a chord from the highlighted in-key Circle of Fifths, then customize **Colour** (`maj9`, `add9`, `m9`, `7sus4`, `dim7`, `13`, etc.) and **Slash Bass** inversions.
+- **Split-Bar Passing Chords:** Right-click any bar to split it into 2 or 3 chords per bar — ideal for jazz turnarounds, gospel walk-ups, and cinematic passing harmonies — or click any pad to audition the piano voicing immediately.
+- **Draggable Song Structure Timeline:** Drag section dividers in the bottom mini-timeline to resize *Intro*, *Verse*, *Chorus*, *Bridge*, *Final Chorus*, and *Outro*, add or split sections, right-click to rename or delete, and click **`Re-Analyze Chords`** when harmonizing an imported melody.
+- **Live Preview & Instant Inspiration:** Press **`New ideas`** to cycle through genre-authentic progressions, and hit **`Preview from selected bar`** to hear the progression play through with live pad highlighting.
 
 ---
 
 ## Hear it
 
-Nine arrangements straight out of AI Orchestrator, with **no editing and no plug-ins**. In the Rock demo and the last three, only the levels of a few tracks were adjusted.
+Nine arrangements straight out of AI Orchestrator, with **no editing and no plug-ins** (in the Rock demo and the last three, only track levels were adjusted):
 
 | | Style | Ensemble | Listen | MIDI |
 | :--- | :--- | :--- | :---: | :---: |
-| **Electronic (1.3 engine)** | Electronic · 124 BPM | Poly synth, synth bass, sweep pad, crystal pluck, electronic drums | [▶ MP3](assets/audio/demo_electronic_13.mp3) · [MP4](assets/audio/demo_electronic_13.mp4) | [.mid](assets/demo_electronic_13.mid) |
+| **Electronic** | Electronic · 124 BPM | Poly synth, synth bass, sweep pad, crystal pluck, electronic drums | [▶ MP3](assets/audio/demo_electronic_13.mp3) · [MP4](assets/audio/demo_electronic_13.mp4) | [.mid](assets/demo_electronic_13.mid) |
 | **Rock** | Rock · 128 BPM | Piano, pick bass, distortion guitar, strings, trumpet, rock organ, drums, guitar answers | [▶ MP3](assets/audio/demo_rock.mp3) · [MP4](assets/audio/demo_rock.mp4) | [.mid](assets/demo_rock.mid) |
 | **Nylon Ballad** | Pop · 86 BPM | Rhodes, electric bass, nylon guitar, slow strings, French horn, pad, drums, guitar answers, voices | [▶ MP3](assets/audio/demo_nylon_ballad.mp3) · [MP4](assets/audio/demo_nylon_ballad.mp4) | [.mid](assets/demo_nylon_ballad.mid) |
 | **Pop Ballad** | Pop · 91 BPM | Piano, bass, nylon guitar, strings, trumpet, pad, drums, voices | [▶ MP3](assets/audio/demo1.mp3) · [MP4](assets/audio/demo1.mp4) | [.mid](assets/demo1.mid) |
@@ -48,192 +136,24 @@ Nine arrangements straight out of AI Orchestrator, with **no editing and no plug
 | **Cinematic** | Film · 92 BPM | Piano, bass, guitar, violin, flute, pad, drums, choir | [▶ MP3](assets/audio/demo_cinematic.mp3) · [MP4](assets/audio/demo_cinematic.mp4) | [.mid](assets/demo_cinematic.mid) |
 | **Romantic Pop** | Pop · 93 BPM | Piano, bass, clean guitar, strings, flute, pad, drums, guitar answers, voices | [▶ MP3](assets/audio/demo_romantic_pop.mp3) · [MP4](assets/audio/demo_romantic_pop.mp4) | [.mid](assets/demo_romantic_pop.mid) |
 | **Pop with Horn** | Pop · 96 BPM | Piano, bass, clean guitar, slow strings, French horn, pad, drums, guitar answers, voices | [▶ MP3](assets/audio/demo_pop_horn.mp3) · [MP4](assets/audio/demo_pop_horn.mp4) | [.mid](assets/demo_pop_horn.mid) |
-| **Electronic House (earlier demo)** | Electronic · 128 BPM | Poly synth, synth bass, muted guitar, synth strings, square and saw leads, electronic drums | [▶ MP3](assets/audio/demo_electronic_house.mp3) · [MP4](assets/audio/demo_electronic_house.mp4) | [.mid](assets/demo_electronic_house.mid) |
+| **Electronic House** | Electronic · 128 BPM | Poly synth, synth bass, muted guitar, synth strings, square and saw leads, electronic drums | [▶ MP3](assets/audio/demo_electronic_house.mp3) · [MP4](assets/audio/demo_electronic_house.mp4) | [.mid](assets/demo_electronic_house.mid) |
 
 ---
 
-## What's new in AI Orchestrator 1.3.3
+## AI Orchestrator Link (VST3 Plugin)
 
-**Fixed** a bug that prevented **Generate** from starting on some PCs: the app closed with an error in `MSVCP140.dll`. The installer now includes an up-to-date Visual C++ runtime. If you installed 1.3.3 before this fix, download the installer again and install it over the old one.
+**AI Orchestrator Link** streams your live arrangement directly into your DAW as MIDI so you can drive Kontakt, Omnisphere, Keyscape, Spitfire, or any virtual instrument in real time:
 
-Save a session as an **.aio project**, compare two takes at the same beat and control how much melody the band plays. All ten Electronic / House styles have revised arrangements.
-
-[Download for Windows](https://github.com/maurizioorani/AiOrchestrator/releases/latest) &middot; [Italian guide](LEGGIMI-1.3.md)
-
-### Save and reopen projects
-
-Use **Ctrl+S** to save an **.aio** project, **Ctrl+Shift+S** to save a copy and **Ctrl+O** to reopen one. Finish or cancel generation and close Edit Chords first. Save before starting a fresh set of takes. There is no autosave.
-
-A project stores the available takes, active take, MIDI events, instrument choices, locks, mixer levels, mute and solo states, markers, applied chords, imported melody, generation settings and export options. Playback starts stopped when you reopen it. The SoundFont, model files, comparison slot assignments and undo history stay outside the project. Use **Export MIDI** to take the music into a DAW.
-
-### Control melody and tempo
-
-**Melodic Density** works in every genre. Drag the upper-left knob vertically from 0% to 100%, or use the mouse wheel for five-point steps. Hold Shift for one-point steps. Ctrl+click restores **Auto**. The project saves this setting. Use **Generate** or **Regenerate** to hear the change.
-
-In Electronic / House, Auto follows the subgenre and leaves room for an imported melody. In other genres, Auto preserves the original arrangement. Lower values reduce generated melodic figures while keeping bass, drums, locked parts and imported melodies intact.
-
-**Tempo under Generate.** The recessed BPM field to the left of Speed shows the base tempo. Choose a genre and feel for a suggested starting tempo, or open a project to use the saved value. Drag the BPM value up or right to increase it, down or left to decrease it. Type a value from 60 to 180 and press Enter, or click the arrows to change it by one BPM at a time. Hold an arrow to repeat. Escape cancels an edit. Changing BPM updates the takes without rewriting the notes. Speed remains a separate playback multiplier. While Link follows a DAW, the field shows the host tempo and manual controls are disabled.
-
-### Electronic / House
-
-The new arrangements use shorter motifs and leave room for the rhythm section. UK Garage puts the syncopated bass and two-step beat up front. Deep House replaces the square lead with FM electric piano. Piano House, Melodic Techno, Electro Breaks, Euphoric / Progressive, Trance, Techno, Drum & Bass and Synthwave each have their own timing and phrasing. The engine can leave an enabled part silent. It no longer adds automatic choir and guitar counter-lines in these styles.
-
-The following examples apply to Electronic / House.
-
-| Setting | What to expect |
-| --- | --- |
-| Auto | Uses the subgenre default and leaves space for an imported melody. |
-| 0% | Omits generated synth hooks and arpeggios. Bass, chords and drums can still play. |
-| 25% / 50% | Short, sparse phrases or a more balanced lead. |
-| 75% / 100% | Longer or more frequent melodic phrases. |
-
-The percentage controls phrasing, so 50% does not mean exactly half the notes.
-
-### Compare two takes without losing the beat
-
-Open **Project > Open project** (Ctrl+O) and choose [UK_Garage.aio](Compare131/UK_Garage.aio) or [Deep_House.aio](Compare131/Deep_House.aio) from the installed **Compare131** folder. Press Play, then **F7** during bar 9 or later. Take A plays the earlier arrangement. Take B plays the revised version. Each pair uses the same seed, tempo, chords and song structure. The ten projects cover all Electronic / House subgenres.
-
-| Compare A/B | Shortcut |
-| --- | --- |
-| Select A (initially Take 1) | F5 |
-| Select B (initially Take 2) | F6 |
-| Switch at the current beat | F7 |
-| Return to normal playback | F8 |
-
-Use **Assign A** and **Assign B** to compare any two ready takes. Each keeps its own mix. Comparison pauses automatic take switching. Sustained notes restart their attack when you switch. The slots refer to the current takes, so use **Save project as** before experimenting with the examples. Regeneration always uses the current engine.
-
-### MIDI import, mixer and export
-
-- **Preview before importing.** Choose a track and channel, then double-click or press **Preview**. Playback begins near its first note. Use **Stop**, **Import** or **Cancel**. This works for melodies and guide parts. Mixed-channel files keep melodic parts separate from drums. Notes crossing the 128-bar limit end at the boundary.
-- **Per-take mix.** Switch takes without losing volume, mute or solo settings. Regeneration matches parts by role and name when tracks change order.
-- **Export Options.** Choose all tracks, audible tracks following Mute and Solo, or solo tracks only. These filters apply to full MIDI saves and drag-and-drop. Link continues to receive all instrumental parts. Section markers and the chord track have separate switches. Turn off the chord track to omit its playable reference notes.
-- **Engine status.** Standby is normal at startup. The models load on demand. The app reports whether the band and piano models are loaded and indicates procedural fallback.
-
-<details>
-<summary>Earlier releases</summary>
-
-**Version 1.2**
-
-- **A better pianist.** The pianist model was retrained with more data: new piano parts written by the author for pop, ballad, gospel, dance, blues, jazz, cinematic and house, plus its own **rock** piano style, used in rock takes.
-
-
-
-**Version 1.1**
-
-1. **Drag & drop into your DAW.** Drag a track's **MID** button, or the **Export MIDI** button for the whole arrangement, straight onto a track in Cubase, Studio One, Reaper, FL Studio or Ableton. A plain click still opens the save dialog.
-2. **Rewrite only the bars that don't work.** Right-click a track in the timeline and rewrite just 4 bars, 8 bars or a whole section of it. Everything before and after stays exactly as it was. Undo is always one click away.
-3. **Arrange around your own part.** Right-click a track and replace it with your own bass line or riff from a MIDI file. It is locked, and the rest of the band is rewritten around it. With a bass line, the kick drum follows its rhythm.
-4. **Groove control.** A new **Groove** menu: *As played*, *Tight*, *Laid-back*, *Pushed* or *Live drummer*. It changes the micro-timing of drums, bass and comping together, instantly and without regenerating, both in playback and in the exported MIDI.
-5. **Song structure in the DAW.** The exported arrangement carries **section markers** (Intro, Verse 1, Chorus…) and a **chord track** with every chord name, so your project opens already labelled.
-6. **Ready for orchestral libraries.** In **Options** next to Export:
-   - **CC1 dynamics curves** for strings, brass, winds and choir that follow the phrasing, alongside the existing CC11 expression;
-   - **articulations**: long and short notes on separate tracks, or keyswitches (C0 long, C#0 short, D0 pizzicato).
-
-   Libraries map these controllers differently, so check your library's manual and adjust it if needed.
-7. **Reshape a part in one click.** Make it sparser, turn it into long pad-like notes, make it shorter and more rhythmic, or move it into another register. No cleaning up note by note in the DAW.
-
-</details>
+- **Syncs to your DAW:** Follows host tempo, transport position, optional bar **Offset**, and DAW loop cycles with clean note-off handling.
+- **Live Take Switching:** Change takes, groove, Piano Roll edits, or export options in the app and hear the update immediately through your DAW instruments.
+- **Multi-Channel Routing:** One MIDI channel per track (drums on channel 10), including notes, CC1, CC11, sustain pedal, and pitch bend.
+- **DAW Setup:** Supported in **Cubase**, **Reaper**, **Studio One**, and **FL Studio** (Windows 64-bit VST3). For **Ableton Live**, use direct drag-and-drop or **Export MIDI**.
 
 ---
 
-## What it does
+## Under the Hood
 
-AI Orchestrator gives you a **song**: intro, verses, choruses, bridge and ending, with each instrument playing its own part and the parts listening to each other.
-
-- **Whole songs, not loops.** A song structure from 4 to 128 bars, with sections that build, breathe and resolve.
-- **Four takes every time.** Each generation offers four different arrangements of your idea. You can listen to the first one while the others are being written.
-- **Quick.** On an NVIDIA RTX 5070 Laptop GPU, a full multi-track take is ready in a few seconds.
-- **Runs on your computer.** No subscription, no cloud, no internet connection.
-- **Your music is yours.** Whatever you create with it is yours to use, release and sell.
-
-### An arranger's approach
-
-The goal is not just to generate notes, but to *arrange* them the way a careful arranger would:
-
-- **Counter-melodies.** Strings, horns, winds and choir try to answer the main line rather than simply doubling the chords.
-- **Smooth voice leading.** Parts aim to move gracefully from chord to chord, avoiding clashes and staying out of each other's way.
-- **Genre-aware harmony,** with passing chords that add colour without getting in the way.
-- **A sense of form.** Verses stay lighter, choruses lift, and the ending resolves.
-- **A human feel.** Dynamics, phrasing, groove and sustain pedal, so the parts sound played rather than programmed.
-
----
-
-## AI Orchestrator Link: the VST3 plugin
-
-**AI Orchestrator Link** brings the arrangement into your DAW as live MIDI. It makes no sound of its own: it plays the take that is open in the app, in time with your DAW, and you send its MIDI output to Kontakt, Omnisphere or any other instrument.
-
-- **Follows your DAW.** The take plays at the DAW's tempo and position, from bar 1 plus an optional **Offset**, once or in a **Loop**. Stop, cursor jumps and DAW cycles are handled, with no hanging notes.
-- **Always the current take.** Change take, groove, a track or the export options in the app, and the plugin plays the new version within a fraction of a second. The app follows the DAW tempo while the plugin is running.
-- **One MIDI channel per track** (drums on channel 10), so you can map each part to its own instrument in a multi-timbral setup, or filter one channel per track.
-- **Performance data included:** notes, CC1, CC11, sustain pedal and pitch bend, with the groove and articulation options you chose. Mixer CCs (volume, pan, reverb) are not sent unless you turn them on, so your DAW mix stays as you set it.
-- **Starts the app for you.** Open the plugin window and AI Orchestrator starts if it isn't running; **Open AI Orchestrator** brings it to the front.
-
-**Install.** Tick *AI Orchestrator Link* in the installer: the plugin goes into your user VST3 folder (`%LOCALAPPDATA%\Programs\Common\VST3`). If you have the separate plugin zip, copy `AIOrchestratorLink.vst3` into your VST3 folder. Then rescan plugins in your DAW.
-
-**Use it.**
-- **Cubase:** load the Link as an instrument; create a MIDI track with input *AI Orchestrator Link – MIDI Out* and output your instrument, and turn on monitoring.
-- **Reaper:** put the Link and your instrument in the same FX chain, or send its MIDI to another track.
-- **Studio One:** on the instrument track, choose *AI Orchestrator Link* as input and turn on monitoring.
-- **FL Studio:** set the Link's MIDI output port and the same input port on your instrument.
-- **Ableton Live** does not route MIDI out of plugins: use drag & drop or Export MIDI instead.
-
-Windows only, VST3, 64-bit.
-
----
-
-## Features
-
-**Genres.** Pop · Rock · Jazz · Blues · Electronic / House · Cinematic / Film · Ambient, with about 50 moods and feels, from *Romantic Ballad* to *Bossa Nova*, *Deep House* and *Epic Adventure*.
-
-**Simple, musical controls.**
-
-- **Melodic Density** adjusts generated phrases in every genre.
-- **BPM** sets the song tempo below Generate. **Speed** adjusts playback independently.
-- **Key** opens an interactive circle of fifths.
-- **CREATIVITY:** from safe and polished to bolder and more adventurous.
-- **HARMONY:** from simple triads to richer, jazzier colours.
-- Seven scales and up to nine instruments: drums, bass, piano/keys, guitar, strings, brass/winds, synth, guitar answers and choir.
-
-**Progression Editor.** Shape the harmony before the band plays: pick chords on the circle of fifths, add colours and slash basses, rearrange the song sections, and press **New ideas** to hear other progressions for your genre and mood.
-
-<p align="center">
-  <img src="assets/readme_2.jpg" alt="Progression Editor" width="88%" />
-</p>
-
-**Workflow.**
-
-- **Projects** save takes, mixes and settings in a single .aio file.
-- **Compare A/B** switches between takes at the current beat.
-- Multi-track timeline with instrument choice, volume, mute, solo and lock for every part.
-- **Regenerate unlocked tracks:** keep the parts you like and rewrite the rest, with Undo.
-- **Right-click menu on every track:**
-  - rewrite only 4 bars, 8 bars or a section;
-  - reshape the part;
-  - replace it with your own MIDI part.
-- **Import your own melody** and hear a band arranged around it.
-- **Groove:** As played, Tight, Laid-back, Pushed or Live drummer.
-- Loop one take, or listen to all four back to back.
-- Built-in SoundFont player, or load your own `.sf2`.
-- **MIDI export** of the whole arrangement or of single tracks, with drag & drop, section markers, chord track, CC1 dynamics and articulation options.
-- Your settings are remembered between sessions.
-
----
-
-## Getting the most out of it
-
-1. **Start from the harmony.** Open **Edit chords…**, try **New ideas** a few times, and pick a progression you like before generating.
-2. **Compare takes.** Use F7 to switch between two takes. Lock your favourite parts in the selected take and regenerate the rest.
-3. **Less is often more.** A ballad with piano, bass, strings and pad can sound better than a full band.
-4. **Choose the right sounds.** Upright bass and vibraphone for jazz, nylon guitar for ballads, choir and flute for film.
-5. **Fix, don't restart.** If one fill or one phrase is wrong, right-click it and rewrite just those bars instead of generating a new take.
-6. **Try the Groove menu** before exporting: *Laid-back* for soul and hip-hop pockets, *Tight* for electronic music, *Live drummer* for rock and pop.
-7. **Treat it as a draft.** Drag the MIDI into your DAW, keep the ideas you like, change what you don't, and play it with your own instruments.
-
----
-
-## Under the hood (for the curious)
-
-AI Orchestrator is a hybrid system: an **arranging engine** plans and polishes the song, and two **custom neural models** play the parts. Everything runs locally in a native Windows app, with GPU acceleration on NVIDIA cards.
+AI Orchestrator is a **hybrid local system**: a deterministic **arranging engine** plans song form, harmonic trajectories, and voice-leading boundaries, while two **custom neural transformer models** perform the parts locally via native `llama.cpp` (GGUF) with CUDA acceleration on NVIDIA GPUs (and automatic CPU fallback).
 
 ```mermaid
 flowchart LR
@@ -245,79 +165,39 @@ flowchart LR
     K["Pianist model<br/>two-handed keyboard part"] --> A
     G["Genre specialists<br/>swing · shuffle · house · rock<br/>ambient textures"] --> A
     A["Arranger & polish<br/>counter-melodies · voice leading<br/>registers · clash control · dynamics"] --> O
-    O["4 takes<br/>live playback · editing<br/>MIDI export"]
+    O["4 takes<br/>live playback · Piano Roll<br/>VST3 Link · MIDI export"]
 ```
 
-### The models
-
-| | Band model | Pianist model |
+| | Band Model | Pianist Model |
 | :--- | :--- | :--- |
-| **What it does** | Writes the ensemble part by part: drums, bass, guitars, strings, brass and winds, synths and choir | Plays the keyboard part with two hands: comping, voicings, fills and runs |
-| **Architecture** | Llama-style decoder-only transformer, trained from scratch: about 71.5 M parameters, 10 layers, 4,096-token context | The band model specialised into a pianist through LoRA fine-tuning, then merged |
-| **Vocabulary** | A compact symbolic music language of 489 tokens: timing, pitch, duration, velocity, instrument role, song section and chord | Same language, keyboard part only |
-| **Conditioned on** | Style, arrangement personality, key, tempo, song section and the chord of every bar | The same, plus the band's harmony |
-| **Inference** | Native llama.cpp (GGUF), CUDA on NVIDIA GPUs with CPU fallback | Same engine. Several candidates are generated and the most musical one is kept, then a playability check makes every chord fit two real hands |
+| **Role** | Writes the full ensemble part by part: drums, bass, guitars, strings, brass/winds, synths, and choir | Performs two-handed keyboard parts: voicings, comping, fills, and runs |
+| **Architecture** | Llama-style decoder-only transformer (~71.5M parameters, 10 layers, 4,096-token context) | Band model specialized via LoRA fine-tuning on real keyboard performances, then merged |
+| **Vocabulary** | Compact 489-token symbolic music language (timing, pitch, duration, velocity, role, section, chord) | Same symbolic language, dedicated to two-handed piano |
+| **Inference** | Native C++17 + `llama.cpp` (GGUF), CUDA on NVIDIA GPUs with CPU fallback | Multi-candidate selection + two-hand playability verification |
 
-These are small models: fast enough to run on an ordinary laptop.
-
-### Training data
-
-- **The author's own keyboard performances and piano parts.** The pianist model learned from songs played by the author and from piano parts the author wrote for specific genres (rock among them): real voicings, comping rhythms and fills. Melodies were removed from the songs, so it learns how to *accompany*, and every passage was transposed to all twelve keys.
-- **The author's own arranging rules.** The band model learned from about 65,000 arrangement sequences across 13 styles, written by AI Orchestrator's own arranging engines, which encode the author's rules for song form, voicings, grooves and counterpoint.
-- **Real drummers.** Drum grooves from the **Groove MIDI Dataset**, performed by ten drummers on an electronic kit.
-- **Public-domain scores.** Classical and Baroque scores from **PDMX**, filtered to public-domain composers only.
-
-Only sources that allow commercial use were used: no commercial MIDI collections and no output from other AI models.
-
-### Why a hybrid?
-
-Purely neural generation tends to drift out of key, repeat the same few bars and pile every instrument into the same register. AI Orchestrator gives the models a plan to follow (form, harmony, roles and ranges) and then checks their work the way an arranger would.
+**Guided freedom:** Purely neural generation tends to drift out of key, loop monotonously, or pile instruments into the same register, while purely rule-based generators sound stiff. AI Orchestrator 1.5 balances both worlds so the arranging engine protects musical form, harmony, and voice leading while the neural models and combinatorial groove engines stay free to improvise phrasing, syncopation, comping voicings, and fills differently on every take.
 
 ---
 
-## What's next
-
-Planned:
-
-- **A full plugin version** of AI Orchestrator, working entirely inside the DAW.
-- **Better models** and better arrangements.
-- **More genres** and more moods within each genre.
-
-Updates will be published in the [Releases](https://github.com/maurizioorani/AiOrchestrator/releases) section.
-
----
-
-## Requirements
+## Requirements & Getting Started
 
 | | Minimum | Recommended |
 | :--- | :--- | :--- |
 | **System** | Windows 10, 64-bit | Windows 11, 64-bit |
-| **Graphics** | Not required: runs on the CPU, more slowly | NVIDIA GeForce RTX with an up-to-date driver |
+| **Graphics** | CPU fallback supported | NVIDIA GeForce RTX with up-to-date drivers |
 | **Memory** | 8 GB RAM | 16 GB RAM |
-| **Disk** | about 2.2 GB for the app, plus space for the installer and your projects | SSD |
+| **Disk** | ~2.2 GB for the app + space for projects | SSD |
 
-No other software to install and no internet connection needed.
-
----
-
-## Get started
-
-1. Download **AIOrchestrator-Setup** from the [latest release](https://github.com/maurizioorani/AiOrchestrator/releases/latest) and run it. No administrator rights are needed.
-2. Check that the installer came from the official release page. The installer is unsigned.
-3. Open **AI Orchestrator**, choose your genre and mood, and press **GENERATE**.
+1. Choose your installer from the [latest release](https://github.com/maurizioorani/AiOrchestrator/releases/latest) and run it (no administrator rights required; no internet connection needed after install):
+   - **`AIOrchestrator-Setup-1.5.exe` (Standard):** includes both the **Live HQ Natural SoundFont GM** and **TimGM6mb** for rich, realistic built-in preview right out of the box.
+   - **`AIOrchestrator-Setup-1.5-Lite.exe` (Lite):** lightweight download with **TimGM6mb** only — ideal for faster downloads or if you route MIDI straight into your DAW's own virtual instruments (or load your own `.sf2` via **Default SF2…**).
+2. Open **AI Orchestrator 1.5**, pick a genre and mood (or shape your chords in **Edit chords…**), and press **GENERATE SONG** (or build track-by-track with **+ SINGLE INSTRUMENT**).
+3. Audition all four takes, tweak notes and draw CC curves in the **Piano Roll**, lock your favorite parts to **REGENERATE** around them, and drag the MIDI straight into your DAW.
 
 ---
 
-## Feedback
+## Feedback & License
 
-If the app ever closes unexpectedly, it writes a crash report to `%TEMP%\AIOrchestrator_crash.log`. Attaching it to an issue helps fix the problem quickly.
-
-Bug reports, musical opinions and feature ideas are all very welcome: [open an issue](https://github.com/maurizioorani/AiOrchestrator/issues). If you can, mention the genre, mood and settings you used, and attach the exported MIDI: it helps a lot.
-
----
-
-## License
-
-AI Orchestrator is proprietary software: see [LICENSE](LICENSE). The music you create with it is yours. Third-party components and training-data credits are listed in the license file.
-
-Training data credits: PDMX (Long, Novack, Berg-Kirkpatrick, McAuley, 2024) and Groove MIDI Dataset (Gillick, Roberts, Engel, Eck, Bamman, ICML 2019, © Google LLC), both licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- If the app ever closes unexpectedly, it writes a crash report to `%TEMP%\AIOrchestrator_crash.log`. Bug reports, musical feedback, and feature ideas are welcome via [GitHub Issues](https://github.com/maurizioorani/AiOrchestrator/issues).
+- AI Orchestrator is proprietary software: see [LICENSE](LICENSE). **All music you create with it is 100% yours to use, release, and sell.**
+- Training data credits: PDMX (Long, Novack, Berg-Kirkpatrick, McAuley, 2024) and Groove MIDI Dataset (Gillick, Roberts, Engel, Eck, Bamman, ICML 2019, © Google LLC), both licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

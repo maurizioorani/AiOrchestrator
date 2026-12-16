@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Orchestrator 1.5 — Local AI Music Arrangement Studio for Windows</title>
+  <meta name="description" content="AI Orchestrator 1.5 is a native Windows C++17 & CUDA AI music arrangement studio. Generate 4 distinct multi-track takes, edit MIDI & CC curves in the Piano Roll, and export 100% royalty-free MIDI to your DAW.">
+  <link rel="icon" type="image/png" href="assets/aiorchestrator_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/aiorchestrator_logo.png" alt="" width="34" height="34">
+        <span>AI Orchestrator</span>
+        <span class="brand-version">v1.5</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demos">Audio Demos</a>
+        <a href="#studio">Studio Tour</a>
+        <a href="#why">Unique Features</a>
+        <a href="#engine">Engine</a>
+        <a href="#download">Download</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#demos" class="btn btn-ghost">Listen</a>
+        <a href="#download" class="btn btn-primary">Download v1.5</a>
+      </div>
+    </div>
+    <div class="scroll-meter" aria-hidden="true"><div class="scroll-meter-fill" id="scrollMeterFill"></div></div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-top">
+          <div class="eyebrow">
+            <span class="led-dot" aria-hidden="true"></span>
+            <span>Windows 10/11 · 100% Local AI · VST3 Link · Royalty-Free MIDI</span>
+          </div>
+          <h1>Your Local AI <span>Studio Band.</span></h1>
+          <p class="hero-sub">
+            AI Orchestrator 1.5 pairs local neural composition with a creative deterministic arranging engine.
+            Generate four genuinely different full-band takes in seconds, shape chords and MIDI CC curves in the built-in dark studio, and drag clean multi-track MIDI straight into your DAW.
+          </p>
+          <div class="hero-cta">
+            <a href="#download" class="btn btn-primary btn-lg">Download v1.5 for Windows</a>
+            <a href="#demos" id="heroListenBtn" class="btn btn-amber btn-lg">▶ Listen to v1.5 Demos</a>
+          </div>
+        </div>
+
+        <div class="hero-frame">
+          <button type="button" class="hero-frame-btn" data-lightbox-src="assets/readme_hero_15.jpg" data-lightbox-title="AI Orchestrator 1.5 — Multi-Window Dark Studio (Timeline, Progression Editor & Piano Roll)">
+            <img src="assets/readme_hero_15.jpg"
+                 alt="AI Orchestrator 1.5 multi-window dark studio showing the main timeline, Progression Editor with Circle of Fifths, and Piano Roll editor"
+                 fetchpriority="high"
+                 width="1600" height="870">
+            <span class="zoom-hint">Click to inspect full studio</span>
+          </button>
+        </div>
+
+        <div class="spec-strip" aria-label="Key technical specifications">
+          <div class="spec-item">
+            <div class="spec-label">Architecture</div>
+            <div class="spec-value">Native C++17 + CUDA / CPU</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Takes per Click</div>
+            <div class="spec-value">4 Distinct Full-Band Takes</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Built-in Editors</div>
+            <div class="spec-value">Piano Roll + MIDI CC Pencil</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">DAW Workflow</div>
+            <div class="spec-value">Drag-and-Drop + VST3 Link</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Privacy &amp; License</div>
+            <div class="spec-value">Zero Cloud · 100% Yours</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Studio Audio Demos -->
+    <section id="demos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Audio Showcase · v1.5 Engine</div>
+            <h2>Hear What AI Orchestrator 1.5 Writes</h2>
+            <p class="section-desc">
+              Fifteen unedited 32-bar arrangements generated directly by AI Orchestrator and rendered through the bundled Live HQ Natural SoundFont. Click any waveform position to scrub, or download the raw multi-track <code>.mid</code> file.
+            </p>
+          </div>
+        </div>
+
+        <div class="audio-deck">
+          <div class="deck-lcd" aria-live="polite">
+            <div class="lcd-cell">
+              <div class="lcd-label">Now Loaded</div>
+              <div class="lcd-val" id="lcdTitle">Midnight Quartet</div>
+            </div>
+            <div class="lcd-cell">
+              <div class="lcd-label">Genre</div>
+              <div class="lcd-val amber" id="lcdGenre">Jazz Swing</div>
+            </div>
+            <div class="lcd-cell">
+              <div class="lcd-label">Tempo · Form</div>
+              <div class="lcd-val" id="lcdTempo">137 BPM · 32 Bars</div>
+            </div>
+            <div class="lcd-cell">
+              <div class="lcd-label">Time</div>
+              <div class="lcd-val" id="lcdTime">00:00 / 00:59</div>
+            </div>
+          </div>
+
+          <div class="waveform-wrap" id="waveformWrap">
+            <canvas id="waveformCanvas" tabindex="0" role="slider" aria-label="Audio playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+            <span id="waveTooltip" class="wave-tooltip" aria-hidden="true">00:00</span>
+          </div>
+
+          <div class="deck-controls">
+            <div class="transport-group">
+              <button type="button" id="prevBtn" class="transport-btn" aria-label="Previous demo">⏮</button>
+              <button type="button" id="playBtn" class="transport-btn play" aria-label="Play demo">▶ Play</button>
+              <button type="button" id="nextBtn" class="transport-btn" aria-label="Next demo">⏭</button>
+            </div>
+
+            <div class="deck-right">
+              <label class="vol-control">
+                <span>VOL</span>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.85" aria-label="Master volume">
+              </label>
+              <a id="downloadMidiBtn" href="demos/jazz_midnight_quartet.mid" download class="btn btn-ghost">↓ Download .mid</a>
+            </div>
+          </div>
+
+          <div class="genre-filters" role="group" aria-label="Filter demos by genre">
+            <button type="button" class="filter-pill active" data-filter="all">All (15)</button>
+            <button type="button" class="filter-pill" data-filter="pop">Pop &amp; Ballad (4)</button>
+            <button type="button" class="filter-pill" data-filter="jazz">Jazz (2)</button>
+            <button type="button" class="filter-pill" data-filter="rock">Rock (2)</button>
+            <button type="button" class="filter-pill" data-filter="electronic">Electronic (3)</button>
+            <button type="button" class="filter-pill" data-filter="cinematic">Cinematic (3)</button>
+            <button type="button" class="filter-pill" data-filter="ambient">Ambient (1)</button>
+          </div>
+
+          <div id="trackGrid" class="track-grid"></div>
+
+          <p class="deck-footnote">
+            All demos are 100% raw MIDI generated by AI Orchestrator 1.5 with zero external DAW mixing, quantization, or mastering. Download any <code>.mid</code> to route it through your own virtual instruments.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Studio Tour -->
+    <section id="studio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Dark Studio Interface</div>
+            <h2>Built Like Hardware. Fast Like Native C++.</h2>
+            <p class="section-desc">
+              Every window is designed for uninterrupted producer flow — no browser chrome, no subscriptions, no latency.
+            </p>
+          </div>
+        </div>
+
+        <div class="tour-tabs" role="tablist" aria-label="Studio windows">
+          <button type="button" class="tour-tab" role="tab" aria-selected="true" data-tour="hero">Multi-Window Setup</button>
+          <button type="button" class="tour-tab" role="tab" aria-selected="false" data-tour="main">Main Timeline &amp; Transport</button>
+          <button type="button" class="tour-tab" role="tab" aria-selected="false" data-tour="pianoroll">Piano Roll &amp; CC Pencil</button>
+          <button type="button" class="tour-tab" role="tab" aria-selected="false" data-tour="chords">Progression Editor</button>
+        </div>
+
+        <div class="tour-stage">
+          <button type="button" id="tourShotBtn" class="tour-shot-btn" data-lightbox-src="assets/readme_hero_15.jpg" data-lightbox-title="Multi-Window Dark Studio">
+            <img id="tourImg" src="assets/readme_hero_15.jpg" alt="AI Orchestrator 1.5 Multi-Window Dark Studio" loading="lazy" width="1600" height="870">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+
+          <div class="tour-copy">
+            <h3 id="tourTitle">Multi-Window Dark Studio</h3>
+            <p id="tourDesc">
+              Keep your multi-track arrangement timeline, Progression Editor, and Piano Roll open side by side. Changes to chords, notes, and MIDI CC curves sync live without stopping playback.
+            </p>
+            <ul id="tourBullets" class="tour-bullets">
+              <li>Sidebar-free wide timeline with per-track lock, volume, mute/solo, and one-click trash delete</li>
+              <li>Unified top hardware transport plate welding the Blue-LED LCD directly above Play, Pause, Stop, and Take Loop</li>
+              <li>Dynamic emerald GENERATE SONG ↔ amber REGENERATE button whenever any track is locked</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unique Features -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">What Sets It Apart</div>
+            <h2>Unique Features</h2>
+            <p class="section-desc">
+              Designed from the ground up as a real offline studio instrument — built around editable multi-track MIDI, full harmonic control, and zero cloud dependencies.
+            </p>
+          </div>
+        </div>
+
+        <div class="edge-wrap">
+          <div class="edge-pillars">
+            <article class="edge-pillar">
+              <div class="edge-pillar-head"><span class="edge-dot" aria-hidden="true"></span>Real Multi-Track MIDI, Never Baked Audio</div>
+              <p>Every instrument is clean, separated MIDI with real velocities, sustain, and CC11 expression. Route any track straight into your own Kontakt, Omnisphere, or hardware synths with zero audio artifacts.</p>
+            </article>
+
+            <article class="edge-pillar">
+              <div class="edge-pillar-head"><span class="edge-dot cyan" aria-hidden="true"></span>100% Local · Zero Cloud · Zero Credits</div>
+              <p>Runs natively on your Windows GPU (CUDA) or CPU. No subscriptions, no per-generation tokens, no queues — and your unreleased tracks never leave your studio.</p>
+            </article>
+
+            <article class="edge-pillar">
+              <div class="edge-pillar-head"><span class="edge-dot amber" aria-hidden="true"></span>You Direct the Harmony, Not a Prompt Lottery</div>
+              <p>Shape full song forms up to 120+ bars, split bars into passing chords, lock the tracks you love, layer single instruments by articulation, and edit every note or CC curve live.</p>
+            </article>
+
+            <article class="edge-pillar">
+              <div class="edge-pillar-head"><span class="edge-dot" aria-hidden="true"></span>Playable Voicings &amp; Musician-Grade Rules</div>
+              <p>Natural two-hand piano inversions, harmonically clean walking bass, SATB orchestral voice-leading, and cross-track anti-clash keep arrangements sounding played by real session musicians.</p>
+            </article>
+          </div>
+
+          <div class="compare-card">
+            <div class="compare-title">Workflow Comparison</div>
+            <table class="compare-table" aria-label="Comparison between typical cloud or loop tools and AI Orchestrator 1.5">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Typical Cloud / Loop Tools</th>
+                  <th scope="col" class="col-ours">AI Orchestrator 1.5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Output Format</strong></td>
+                  <td class="col-dim">Mixed audio or noisy stem splits</td>
+                  <td class="col-ours">Clean multi-track MIDI + CC curves</td>
+                </tr>
+                <tr>
+                  <td><strong>Cost &amp; Limits</strong></td>
+                  <td class="col-dim">Monthly credits &amp; cloud queues</td>
+                  <td class="col-ours">100% local, unlimited generations</td>
+                </tr>
+                <tr>
+                  <td><strong>Harmonic Control</strong></td>
+                  <td class="col-dim">Text prompt guess or fixed 4-bar loops</td>
+                  <td class="col-ours">Full form editor + split-bar chords</td>
+                </tr>
+                <tr>
+                  <td><strong>Selective Editing</strong></td>
+                  <td class="col-dim">Regenerate everything from scratch</td>
+                  <td class="col-ours">Lock tracks, add 1 instrument, Piano Roll</td>
+                </tr>
+                <tr>
+                  <td><strong>DAW Integration</strong></td>
+                  <td class="col-dim">Manual download &amp; re-import</td>
+                  <td class="col-ours">Drag-and-drop MIDI + VST3 Link</td>
+                </tr>
+                <tr>
+                  <td><strong>Privacy &amp; Rights</strong></td>
+                  <td class="col-dim">Uploaded to servers / tiered terms</td>
+                  <td class="col-ours">Offline PC · 100% Royalty-Free</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engine Highlights -->
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Under The Hood</div>
+            <h2>Musical Intelligence That Respects Real Players</h2>
+            <p class="section-desc">
+              Version 1.5 pairs local GGUF neural models with a completely redesigned deterministic arranging layer so every take feels played, not looped.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <span class="bento-tag emerald">4 Orthogonal Takes</span>
+            <h3>Distinct Arrangements Per Click</h3>
+            <p>Each generation delivers 4 genuinely different takes (<code>T1</code>–<code>T4</code>) with rotating rhythmic feels, anti-repetition sampling, elastic section builds, and free 4-bar drum turnaround fills.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag">Track-by-Track</span>
+            <h3>+ Single Instrument Articulations</h3>
+            <p>Compose one instrument at a time — even from a blank project following your Edit Chords progression — choosing Strum, Arpeggio, Answers/Fills, Counter-Melody, Harmonic Calls, SATB Pad, or Bass Groove.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag amber">Lock &amp; Regenerate</span>
+            <h3>Keep What You Love, Re-Arrange the Rest</h3>
+            <p>Lock any track with the amber padlock (<code>🔒</code>) and <strong>GENERATE SONG</strong> transforms into <strong>REGENERATE</strong>, orchestrating 4 fresh full-band takes harmonically locked around your parts.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag violet">Piano Roll + CC</span>
+            <h3>Draw MIDI Curves Freehand</h3>
+            <p>Edit notes, lengths, and velocities, then switch the controller lane to CC11 Expression, CC1 Mod, CC64 Sustain, CC7 Volume, CC10 Pan, CC91 Reverb, or CC93 Chorus with freehand Pencil and <code>Shift+Drag</code> ramps.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag emerald">Voice Leading</span>
+            <h3>Playable Voicings &amp; Clean Harmony</h3>
+            <p>Natural two-hand piano inversions eliminate unrealistic octave jumps without limiting creativity, jazz 2-feel/4-feel walking bass stays harmonically rock-solid, and cross-track anti-cluster separates sustained semitone rubs.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag">DAW Ready</span>
+            <h3>Drag-and-Drop &amp; VST3 Link</h3>
+            <p>Drag the full arrangement or any single track (<code>MID</code>) straight into Cubase, Ableton, Logic, Reaper, or FL Studio — or sync live transport and multi-channel MIDI via the bundled <strong>AI Orchestrator Link (VST3)</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Windows 10 / 11 · 64-bit</div>
+            <h2>Download AI Orchestrator 1.5</h2>
+            <p class="section-desc">
+              Choose between the full studio bundle with Live HQ Natural SoundFont or the ~563 MB lighter edition if you prefer routing MIDI into your own DAW virtual instruments.
+            </p>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card featured">
+            <div>
+              <div class="dl-head">
+                <h3>Standard Edition</h3>
+                <span class="dl-size">~1.44 GB</span>
+              </div>
+              <p>Best out-of-the-box studio preview experience with the full acoustic and orchestral SoundFont bundled.</p>
+              <ul class="dl-list">
+                <li>✓ AI Orchestrator 1.5 Studio + CUDA / CPU Neural Models</li>
+                <li>✓ <strong>Live HQ Natural SoundFont GM</strong> + TimGM6mb</li>
+                <li>✓ Optional AI Orchestrator Link (VST3) plugin</li>
+                <li>✓ Per-user Windows installer — no admin rights required</li>
+              </ul>
+            </div>
+            <div class="dl-actions">
+              <a id="dlStandardBtn" href="https://github.com/maurizioorani/AiOrchestrator/releases/download/v1.5/AIOrchestrator-Setup-1.5.exe" class="btn btn-primary btn-lg">Download Standard (.exe)</a>
+              <div class="sha-row">
+                <span class="sha-code">SHA-256: e439e2e1dcbd87593b269bf6455becd0d53e0ce6bb8401efacf65d6a6c699971</span>
+                <button type="button" class="copy-sha" data-sha="e439e2e1dcbd87593b269bf6455becd0d53e0ce6bb8401efacf65d6a6c699971">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="dl-head">
+                <h3>Lite Edition</h3>
+                <span class="dl-size">~875 MB</span>
+              </div>
+              <p>Faster download (~563 MB smaller) — identical AI engine and UI, ideal for DAW producers using Kontakt, Omnisphere, or custom SF2 banks.</p>
+              <ul class="dl-list">
+                <li>✓ Identical AI Orchestrator 1.5 Studio + Neural Models</li>
+                <li>✓ <strong>TimGM6mb SoundFont only</strong> (load any custom .sf2 anytime)</li>
+                <li>✓ Optional AI Orchestrator Link (VST3) plugin</li>
+                <li>✓ Per-user Windows installer — no admin rights required</li>
+              </ul>
+            </div>
+            <div class="dl-actions">
+              <a id="dlLiteBtn" href="https://github.com/maurizioorani/AiOrchestrator/releases/download/v1.5/AIOrchestrator-Setup-1.5-Lite.exe" class="btn btn-ghost btn-lg">Download Lite (.exe)</a>
+              <div class="sha-row">
+                <span class="sha-code">SHA-256: 20147db8b442fb2662f8a36588f167498d0d06c418cd526a0f8eb3fa9ab99fe2</span>
+                <button type="button" class="copy-sha" data-sha="20147db8b442fb2662f8a36588f167498d0d06c418cd526a0f8eb3fa9ab99fe2">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sys-req">
+          <span><strong>OS:</strong> Windows 10 / 11 (64-bit)</span>
+          <span><strong>GPU:</strong> NVIDIA CUDA supported (runs on CPU too)</span>
+          <span><strong>License:</strong> 100% Royalty-Free MIDI output</span>
+          <span><strong>Privacy:</strong> Runs 100% offline — zero telemetry, zero cloud</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AI Orchestrator 1.5 · Native C++17 &amp; CUDA Local Studio</span>
+      <span>All music you generate is 100% yours.</span>
+    </div>
+  </footer>
+
+  <!-- Native Modal Lightbox (Modern Web Guidance: closedby="any" + Safari fallback) -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-bar">
+      <h3 id="lightboxTitle">Studio Preview</h3>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost" aria-label="Close preview">✕ Close</button>
+      </form>
+    </div>
+    <img id="lightboxImg" src="" alt="">
+  </dialog>
+
+  <audio id="audioEl" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
