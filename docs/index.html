@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI MIDI Orchestrator — Free Offline MIDI Generator for Windows</title>
+<meta name="description" content="AI MIDI Orchestrator is a free offline MIDI generator for Windows. Create editable multi-track arrangements on your PC and play them in your DAW via VST3.">
+<link rel="icon" href="assets/brand/aiorchestrator.ico">
+<link rel="preload" href="assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<canvas id="network" aria-hidden="true"></canvas>
+<header><div class="wrap">
+<a class="logo" href="#studio"><img width="40" height="40" alt="" src="assets/brand/mark.svg">AI MIDI Orchestrator</a>
+<nav><a href="#studio">The studio</a><a href="#music">Sessions</a><a href="#workflow">Workflow</a><a href="https://github.com/maurizioorani/AiOrchestrator">GitHub <i data-icon="external"></i></a></nav>
+<a class="download" href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><i data-icon="windows"></i>Download<span> for Windows</span></a>
+</div></header>
+<main>
+<section id="studio" aria-label="The studio">
+<div class="intro">
+<div class="engineFacts">
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4m-4-11 3 3 5-6"/></svg><strong>100% local</strong></span>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><strong>71.5M</strong> parameters</span>
+</div>
+<h1>From the first chord <br>to your DAW<span>.</span></h1>
+<p id="studioLine">AI MIDI Orchestrator is a free offline MIDI generator and arranger for Windows. Turn your chords into editable tracks that stay on your PC.</p>
+</div>
+<div class="showcase">
+<div class="screenTools">
+<div id="screens" role="group" aria-label="Studio screenshots">
+<button aria-pressed="true" data-src="overview.jpg" data-alt="AI MIDI Orchestrator, a free offline AI MIDI generator for Windows, with the Piano Roll and Edit Chords windows open">Overview</button>
+<button aria-pressed="false" data-src="studio.png" data-alt="Windows MIDI arranger timeline with a separate, editable MIDI track for each instrument">Timeline</button>
+<button aria-pressed="false" data-src="piano.png" data-alt="Piano Roll with editable MIDI notes and velocity controls">Piano Roll</button>
+<button aria-pressed="false" data-src="chords.png" data-alt="Edit Chords progression editor with song sections and chord wheel for the multi-track MIDI arranger">Edit Chords</button>
+</div>
+<button id="expand" title="Enlarge screenshot" aria-label="Enlarge screenshot"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+</div>
+<button id="shot" aria-label="Open full-size studio screenshot"><img src="assets/screenshots/overview.jpg" alt="AI MIDI Orchestrator, a free offline AI MIDI generator for Windows, with the Piano Roll and Edit Chords windows open" width="1024" height="556" fetchpriority="high"></button>
+</div>
+<div id="features" aria-live="polite" aria-atomic="true"></div>
+<a class="listen" href="#music"><i data-icon="play"></i><span>Listen to all <span class="track-total">29</span> tracks</span><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+<dialog id="zoom" aria-labelledby="shotName">
+<div class="zoomBar"><strong id="shotName"></strong><button id="older" aria-label="Previous screenshot">←</button><button id="newer" aria-label="Next screenshot">→</button><button id="magnify" aria-label="Zoom in" aria-pressed="false">+</button><button id="closeZoom" aria-label="Close screenshot">×</button></div>
+<div class="zoomBody"><img alt="" id="zoomImage"></div>
+<p id="zoomDescription"></p>
+</dialog>
+<section id="music" class="wrap">
+<aside id="deck" aria-label="Audio player">
+<div class="deckHead">
+<span class="status"><i></i><span id="state">On deck</span></span>
+<div class="switch" aria-label="Player display" role="group">
+<button id="vinyl" aria-pressed="true"><i data-icon="disc"></i>Vinyl</button><button id="midiMode" aria-pressed="false"><i data-icon="notes"></i>MIDI</button>
+</div>
+</div>
+<div class="machine">
+<div id="table">
+<div class="platter">
+<div id="record" aria-hidden="true"><div class="grooves"></div><div class="shine"></div><div class="sticker"><img id="art" alt=""></div><div class="spindle"></div></div>
+<button id="discControl" aria-label="Play record" title="Click to play or pause · Drag to seek"></button>
+</div>
+<div class="armBase"></div><div class="rest"></div>
+<div class="arm"><img src="assets/brand/arm.svg" alt=""></div>
+<span class="rpm" aria-hidden="true">33<span>⅓</span></span>
+</div>
+<div id="roll" hidden><canvas id="piano" aria-label="MIDI notes by pitch and time"></canvas><div class="readout"><span id="bars"></span><span id="notes"></span></div></div>
+</div>
+<div class="info"><div><strong id="title" aria-live="polite"></strong><small id="meta"></small></div>
+<a id="midi" download aria-label="Download MIDI" title="Download multitrack MIDI"><i data-icon="download"></i>MIDI</a></div>
+<div id="wave"><canvas aria-hidden="true" id="peaks"></canvas><input type="range" min="0" max="10000" value="0" id="seek" aria-label="Seek"><output id="hint" hidden></output></div>
+<div class="times"><span id="elapsed"></span><span id="duration"></span></div>
+<div class="controls">
+<button id="shuffle" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><i data-icon="shuffle"></i></button>
+<button id="prev" aria-label="Previous track" title="Previous track"><i data-icon="prev"></i></button>
+<button id="play" aria-label="Play"><i data-icon="play"></i></button>
+<button id="next" aria-label="Next track" title="Next track"><i data-icon="next"></i></button>
+<button id="repeat" aria-label="Repeat track" aria-pressed="false" title="Repeat track"><i data-icon="repeat"></i></button>
+</div>
+<div class="base"><button id="mute" aria-label="Mute"><i data-icon="volume"></i></button><input id="volume" aria-label="Volume" type="range" min="0" max="100" value="80"><div class="vents" aria-hidden="true"></div></div>
+<p role="status" id="error"></p>
+</aside>
+<div id="library">
+<div class="bar"><h2>The Sessions<span>.</span></h2>
+<div class="views" role="group" aria-label="Collection layout"><button id="grid" aria-pressed="true" aria-label="Covers" title="Covers"><i data-icon="grid"></i></button><button id="rows" aria-pressed="false" aria-label="Track list" title="Track list"><i data-icon="list"></i></button></div></div>
+<div id="filters" role="group" aria-label="Filter tracks"></div>
+<div id="list"></div>
+</div>
+</section>
+<div class="wrap sessionNote">All <span class="track-total">29</span> sessions were arranged in AI MIDI Orchestrator and rendered with Live HQ Natural SoundFont. Switch the turntable to MIDI to see the notes as they play.</div>
+<section id="workflow" class="wrap" aria-labelledby="workflowTitle">
+<div class="workflowHead">
+<span class="eyebrow">Built for real arrangements</span>
+<h2 id="workflowTitle">A musical collaborator, not a black box<span>.</span></h2>
+<p>Every part stays editable, expressive and under your control, from the first idea to the final MIDI export. Drag editable MIDI into any DAW, or play the arrangement live in Cubase, Reaper, Studio One or FL Studio through the VST3 DAW link.</p>
+</div>
+<div class="pillars">
+<article class="pillar">
+<span class="pillarNum">01</span>
+<h3>Incremental arrangement</h3>
+<p>Start from a chord progression, layer one instrument at a time, lock the parts you love and regenerate the rest. Building an arrangement track by track turns the app into a genuine musical collaborator.</p>
+</article>
+<article class="pillar">
+<span class="pillarNum">02</span>
+<h3>Genre-native musical engine</h3>
+<p>An engine that understands the rhythmic and harmonic language of Rock, Pop, Jazz, Funk, Blues, Ambient, Dance, Trap, Neo-Soul and Cinematic scoring — far beyond a generic generator that simply swaps instrument patches per genre.</p>
+</article>
+<article class="pillar">
+<span class="pillarNum">03</span>
+<h3>Harmonize imported melodies</h3>
+<p>Bring in your own melodic idea as MIDI and generate a complete, style-matched accompaniment around it — an immediately practical workflow for songwriters and composers.</p>
+</article>
+<article class="pillar">
+<span class="pillarNum">04</span>
+<h3>Expressive MIDI performance</h3>
+<p>Full control over velocity, sustain, modulation, expression (CC1/CC11), articulations and keyswitches — built for professional orchestral and studio libraries. Generating the right notes isn’t enough: how they are played matters just as much.</p>
+</article>
+<article class="pillar">
+<span class="pillarNum">05</span>
+<h3>Selective regeneration</h3>
+<p>Rewrite just four bars, eight bars, or a single musical section without touching the rest of the piece. Iterate freely and refine transitions without ever losing the work you already nailed.</p>
+</article>
+</div>
+</section>
+<section id="respect" class="wrap" aria-labelledby="respectTitle">
+<div class="respectLead">
+<span class="eyebrow">Responsible AI · Transparent training</span>
+<h2 id="respectTitle">Built on music.<br>Built on respect<span>.</span></h2>
+<p>Great AI doesn’t need to exploit artists. AI MIDI Orchestrator is built on a carefully curated foundation of public-domain music, openly licensed MIDI datasets and original compositions created by its developer.</p>
+<p class="respectMotto">Your music. Your machine. Your creative freedom.</p>
+</div>
+<dl class="respectList">
+<div>
+<dt>Public-domain heritage</dt>
+<dd>Learning from centuries of musical knowledge and classical compositions.</dd>
+</div>
+<div>
+<dt>Original human compositions</dt>
+<dd>Personal piano performances, compositions and arrangements created by the developer.</dd>
+</div>
+<div>
+<dt>Transparent data provenance</dt>
+<dd>Documented training sources and openly licensed MIDI datasets.</dd>
+</div>
+<div>
+<dt>Independent neural technology</dt>
+<dd>A custom-trained 71.5M-parameter transformer, a proprietary symbolic music vocabulary and specialized piano fine-tuning.</dd>
+</div>
+</dl>
+</section>
+</main>
+<footer class="wrap">AI MIDI Orchestrator · Maurizio Orani<a href="#music">Back to sessions ↑</a></footer>
+<div id="mini" hidden><a href="#music"><img alt="" id="miniArt"><span id="miniTitle"></span></a><button aria-label="Previous track" id="back"><i data-icon="prev"></i></button><button id="miniPlay"></button><button aria-label="Next track" id="forward"><i data-icon="next"></i></button></div>
+<script src="assets/js/music.js"></script><script src="assets/js/rolls.js"></script><script src="assets/js/player.js"></script>
+<script src="assets/js/studio.js"></script>
+</body></html>
