@@ -3,13 +3,13 @@
   'use strict';
 
   // Update this URL once your GitHub repository & v1.5 Release are live:
-  const GITHUB_RELEASE_BASE = 'https://github.com/maurizioorani/AiOrchestrator/releases/download/v1.5';
+  const GITHUB_RELEASE_BASE = 'https://github.com/maurizioorani/AiOrchestrator/releases/download/v1.5.1';
 
   if (GITHUB_RELEASE_BASE) {
     const std = document.getElementById('dlStandardBtn');
     const lite = document.getElementById('dlLiteBtn');
-    if (std) std.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5.exe`;
-    if (lite) lite.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5-Lite.exe`;
+    if (std) std.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5.1.exe`;
+    if (lite) lite.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5.1-Lite.exe`;
   }
 
   // Real precomputed waveform peaks from Live HQ Natural SoundFont GM renders
