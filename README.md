@@ -38,6 +38,28 @@ Think of it as a session band that never gets tired of saying *"what if we tried
 
 ---
 
+## Changelog — Recent Updates (v1.5.1 – v1.5.3)
+
+### v1.5.3
+- **Full CC11 (Expression) & CC1 (ModWheel) Coverage:** Choir/Voices, Grand Piano, and Guitar Answers now receive smooth, section-driven CC11 & CC1 curves just like Strings and Winds.
+- **5-Gesture Vocal Choir Engine:** Expanded vocal phrasing into 5 varied gestures (descending sigh, ascending lift, 2-voice 3rd/6th duet, open-5th halo, and 3-note melodic arch).
+- **More Realistic Guitar Answers & Piano Touch:** Lyrical 8th/dotted-8th guitar call-and-response phrasing with natural slides, plus softer, better-balanced piano velocities (especially in Intros).
+- **Richer Ambient (*Calm Meditative*) Variety:** 5 rotating ambient piano styles (open sustained chords, sparse Eno/Budd echoes, gentle pedal pulse, 2-bar modal suspensions, and slow nocturne) plus rotating shimmer timbres (Rhodes, Vibraphone, Celesta, Crystal, Music Box).
+- **Responsive LED Transport & Hi-Tech Backlit Pads:** The top Blue-LED transport console scales smoothly when resizing or maximizing the window, and Play (`▶`), Pause (`||`), and Stop (`■`) feature backlit LED vector icons with recessed light-pipes.
+- **Drums & Percussion in `+ SINGLE INSTRUMENT` + `New Project (Ctrl+N)`:** Added 6 GM drum kits (Channel 10) to Single Instrument, faster empty-project generation, and **Project → New project** (`Ctrl+N`) to start fresh from scratch.
+- **Drum Kit / Instrument Loop Fix:** Changing a drum kit or instrument preset now updates the embedded MIDI `ProgramChange` in the live playback timeline and take data so it never reverts on loop.
+
+### v1.5.2
+- **Logic-Style Per-Track LED MIDI Lanes:** Dedicated horizontal color-coded DAW lanes with glowing LED indicators, pitch range (`RNG`), and glossy MIDI region capsules.
+- **8 Ensemble Presets (`ENSEMBLE FOR GENERATE SONG`):** Quick one-click ensemble checkboxes (*Full Band*, *Band (No Choir)*, *Acoustic / Folk*, *Orchestra / Film*, *Jazz Combo*, *Ambient / Ethereal*, *Electronic / Synth*, *Piano & Strings*).
+- **Piano Roll `Regenerate`, `Articulations ▾` & 50 FPS 2-Layer Cache:** Regenerate individual tracks inside the Piano Roll with `Ctrl+Z` Undo, access all 7 reshaping/rewrite articulations from an organized menu, open the Piano Roll immediately while Takes 2–4 finish generating, and enjoy `<0.5%` CPU rendering even on CPU-only PCs.
+
+### v1.5.1
+- **Per-Monitor V2 High-DPI Scaling & `View` Menu:** Automatic screen-fit at 125%/150% Windows scaling, compact resizing down to `1180×736`, and quick presets (*Fit to Screen*, *Compact*, *Standard*, *Wide Studio*, *Maximize*).
+- **Lydian Scale (`1–2–3–#4–5–6–7`):** Added full Lydian mode support with dedicated modal progressions.
+
+---
+
 ## What's New in AI Orchestrator 1.5
 
 Version 1.5 is our biggest leap forward, centered around **two major pillars**:
@@ -191,9 +213,9 @@ flowchart LR
 | **Disk** | ~2.2 GB for the app + space for projects | SSD |
 
 1. Choose your installer from the [latest release](https://github.com/maurizioorani/AiOrchestrator/releases/latest) and run it (no administrator rights required; no internet connection needed after install):
-   - **`AIOrchestrator-Setup-1.5.exe` (Standard):** includes both the **Live HQ Natural SoundFont GM** and **TimGM6mb** for rich, realistic built-in preview right out of the box.
-   - **`AIOrchestrator-Setup-1.5-Lite.exe` (Lite):** lightweight download with **TimGM6mb** only — ideal for faster downloads or if you route MIDI straight into your DAW's own virtual instruments (or load your own `.sf2` via **Default SF2…**).
-2. Open **AI Orchestrator 1.5**, pick a genre and mood (or shape your chords in **Edit chords…**), and press **GENERATE SONG** (or build track-by-track with **+ SINGLE INSTRUMENT**).
+   - **`AIOrchestrator-Setup-1.5.3.exe` (Standard):** includes both the **Live HQ Natural SoundFont GM** and **TimGM6mb** for rich, realistic built-in preview right out of the box.
+   - **`AIOrchestrator-Setup-1.5.3-Lite.exe` (Lite):** lightweight download with **TimGM6mb** only — ideal for faster downloads or if you route MIDI straight into your DAW's own virtual instruments (or load your own `.sf2` via **Default SF2…**).
+2. Open **AI Orchestrator 1.5.3**, pick a genre and mood (or shape your chords in **Edit chords…**), and press **GENERATE SONG** (or build track-by-track with **+ SINGLE INSTRUMENT**).
 3. Audition all four takes, tweak notes and draw CC curves in the **Piano Roll**, lock your favorite parts to **REGENERATE** around them, and drag the MIDI straight into your DAW.
 
 ---
