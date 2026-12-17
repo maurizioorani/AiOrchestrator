@@ -514,7 +514,7 @@
   // ── Interactive Studio Tour Tabs ──
   const TOUR_DATA = {
     hero: {
-      src: 'assets/readme_hero_15.jpg',
+      src: 'assets/readme_hero_15.jpg?v=153',
       title: 'Multi-Window Dark Studio',
       desc: 'Keep your multi-track arrangement timeline, Progression Editor, and Piano Roll open side by side. Changes to chords, notes, and MIDI CC curves sync live without stopping playback.',
       bullets: [
@@ -524,7 +524,7 @@
       ]
     },
     main: {
-      src: 'assets/readme_main_15.png',
+      src: 'assets/readme_main_15.png?v=153',
       title: 'Main Timeline & Per-Track LED MIDI Lanes',
       desc: 'Every instrument gets its own dedicated color-coded DAW lane with glossy LED MIDI regions — zero overlapping note clutter. Choose an Ensemble preset on the left and audition 4 distinct takes seamlessly.',
       bullets: [
@@ -534,7 +534,7 @@
       ]
     },
     pianoroll: {
-      src: 'assets/readme_pianoroll_15.png',
+      src: 'assets/readme_pianoroll_15.png?v=153',
       title: 'Piano Roll, Regenerate & MIDI CC Pencil',
       desc: 'Double-click any track lane to open the ultra-lightweight 50 FPS Piano Roll. Regenerate whole tracks or sections, apply articulations, and draw expressive CC1/CC11 curves live.',
       bullets: [
