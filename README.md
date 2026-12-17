@@ -2,7 +2,7 @@
   <img src="assets/aiorchestrator_logo.png" alt="AI Orchestrator logo" width="110" />
 </p>
 
-<h1 align="center">AI Orchestrator 1.5</h1>
+<h1 align="center">AI Orchestrator 1.5.2</h1>
 
 <p align="center">
   <strong>A local AI arranging studio for Windows — built to spark musical ideas, not loops.</strong><br/>
@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-v1.5%20·%20Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
+  <a href="https://maurizioorani.github.io/AiOrchestrator/"><img alt="Audio Demos & Website" height="28" src="https://img.shields.io/badge/Website%20%26%20Demos-Listen%20Live-14B8A6?style=for-the-badge" /></a>
+  &nbsp;
+  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-v1.5.2%20·%20Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
   &nbsp;
   <img alt="Engine" height="28" src="https://img.shields.io/badge/Engine-Native%20C%2B%2B%20%2B%20CUDA-16A34A?style=for-the-badge" />
   &nbsp;
@@ -18,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme_hero_15.jpg" alt="AI Orchestrator 1.5 Dark Studio overview — Main Studio, Progression Editor & Piano Roll" width="96%" />
+  <img src="assets/readme_main_15.png" alt="AI Orchestrator 1.5.2 Dark Studio — Per-Track LED MIDI Lanes & Ensemble Presets" width="96%" />
 </p>
 
 ---

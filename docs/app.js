@@ -3,13 +3,13 @@
   'use strict';
 
   // Update this URL once your GitHub repository & v1.5 Release are live:
-  const GITHUB_RELEASE_BASE = 'https://github.com/maurizioorani/AiOrchestrator/releases/download/v1.5.1';
+  const GITHUB_RELEASE_BASE = 'https://github.com/maurizioorani/AiOrchestrator/releases/download/v1.5.2';
 
   if (GITHUB_RELEASE_BASE) {
     const std = document.getElementById('dlStandardBtn');
     const lite = document.getElementById('dlLiteBtn');
-    if (std) std.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5.1.exe`;
-    if (lite) lite.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5.1-Lite.exe`;
+    if (std) std.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5.2.exe`;
+    if (lite) lite.href = `${GITHUB_RELEASE_BASE}/AIOrchestrator-Setup-1.5.2-Lite.exe`;
   }
 
   // Real precomputed waveform peaks from Live HQ Natural SoundFont GM renders
@@ -525,22 +525,22 @@
     },
     main: {
       src: 'assets/readme_main_15.png',
-      title: 'Main Timeline & Hardware Transport Plate',
-      desc: 'Compose whole songs or layer individual instruments one at a time. Audition all 4 takes seamlessly with the unified Blue-LED LCD transport.',
+      title: 'Main Timeline & Per-Track LED MIDI Lanes',
+      desc: 'Every instrument gets its own dedicated color-coded DAW lane with glossy LED MIDI regions — zero overlapping note clutter. Choose an Ensemble preset on the left and audition 4 distinct takes seamlessly.',
       bullets: [
-        'Interactive LCD: drag Bar·Beat·Div to scrub, drag or double-click BPM, click Time Signature (4/4, 3/4, 6/8, 5/4, 7/8)',
-        'LED 4-blink cues notify you on automatic genre tempo changes, playback start, and take transitions',
-        'Instant single-track MIDI export (MID), full arrangement drag-and-drop, and built-in SF2 switcher'
+        'Per-track Logic-style MIDI regions with individual pitch scaling, LED indicators, lock, volume, mute/solo, and one-click delete',
+        '8 curated Ensemble checkboxes (Full Band, Acoustic/Folk, Orchestra/Film, Jazz Combo, Ambient/Ethereal, Electronic/Synth, Piano & Strings)',
+        'Unified top hardware transport plate + View menu with High-DPI scaling & window presets'
       ]
     },
     pianoroll: {
       src: 'assets/readme_pianoroll_15.png',
-      title: 'Piano Roll & MIDI CC Pencil Editor',
-      desc: 'Double-click any track lane to open the built-in dark Piano Roll. Edit notes, lengths, and expressive MIDI controller curves live while the arrangement plays.',
+      title: 'Piano Roll, Regenerate & MIDI CC Pencil',
+      desc: 'Double-click any track lane to open the ultra-lightweight 50 FPS Piano Roll. Regenerate whole tracks or sections, apply articulations, and draw expressive CC1/CC11 curves live.',
       bullets: [
-        'Bottom controller lane switches between Velocity, CC11 Expression, CC1 Mod, CC64 Sustain, CC7 Volume, CC10 Pan, CC91 Reverb, and CC93 Chorus',
-        'Freehand Pencil curve drawing + Shift+Drag linear ramps + right-click orchestral swells & smoothing',
-        'Horizontal & vertical zoom, Follow playhead toggle, snap grid, and full Ctrl+Z undo'
+        'Built-in Regenerate button & organized Articulations menu (Sparser, Pad-like, Rhythmic, Register/Octave, Rewrite 4/8 bars or Section) with full Ctrl+Z Undo',
+        'Automatic section-energy CC1 (ModWheel) & CC11 (Expression) on all melodic tracks + freehand Pencil & Shift+Drag ramps',
+        '2-layer cached DWM blitting for silky-smooth 50 FPS playback even on CPU-only laptops'
       ]
     },
     chords: {
