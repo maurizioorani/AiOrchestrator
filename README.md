@@ -2,7 +2,7 @@
   <img src="assets/aiorchestrator_logo.png" alt="AI Orchestrator logo" width="110" />
 </p>
 
-<h1 align="center">AI Orchestrator 1.5.3</h1>
+<h1 align="center">AI Orchestrator 1.5.5</h1>
 
 <p align="center">
   <strong>A local AI arranging studio for Windows — built to spark musical ideas, not loops.</strong><br/>
@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://maurizioorani.github.io/AiOrchestrator/"><img alt="Audio Demos & Website" height="28" src="https://img.shields.io/badge/Website%20%26%20Demos-Listen%20Live-14B8A6?style=for-the-badge" /></a>
   &nbsp;
-  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-v1.5.3%20·%20Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
+  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-v1.5.5%20·%20Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
   &nbsp;
   <img alt="Engine" height="28" src="https://img.shields.io/badge/Engine-Native%20C%2B%2B%20%2B%20CUDA-16A34A?style=for-the-badge" />
   &nbsp;
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme_main_15.png" alt="AI Orchestrator 1.5.3 Dark Studio — Per-Track LED MIDI Lanes & Ensemble Presets" width="96%" />
+  <img src="assets/readme_main_15.png" alt="AI Orchestrator 1.5.5 Dark Studio — Per-Track LED MIDI Lanes & Dual-Ensemble Blending" width="96%" />
 </p>
 
 ---
@@ -38,7 +38,20 @@ Think of it as a session band that never gets tired of saying *"what if we tried
 
 ---
 
-## Changelog — Recent Updates (v1.5.1 – v1.5.3)
+## Changelog — Recent Updates (v1.5.1 – v1.5.5)
+
+### v1.5.5
+- **Much Lighter, Faster & More Responsive Studio:** Major zero-compromise performance overhaul across both UI and AI engine — persistent offscreen back-buffer with `rcPaint` clipping, header-only fast-path on 40 ms LCD ticks, `O(n)` precomputed timeline note cache, lock-free atomic mixer faders (zero audio dropouts while dragging), async background `link.mid` export, persistent `llama_batch` inference, calibrated pianist candidate threshold, and silent background CUDA/model warm-up on startup.
+- **Second Ensemble Layer (`Blend +2nd`):** Combine up to two ensembles (*Primary* + optional *Secondary*, `None` by default) with genre-aware role merging, automatic sustained-bed deduplication, and a timbral color pass across all genres (while respecting locked tracks).
+- **New Genres — Hip-Hop / Rap & R&B / Neo-Soul (Hybrid Neural + Specialist):** Dedicated engine (`hiphop_rnb_engine.cpp`) paired with the neural GGUF keyboard model and curated hypnotic/silky progressions across 6 sub-styles: **Boom Bap**, **Trap / Modern Rap** (half-time snare, 16th/32nd hi-hat rolls & kick-locked sub-808 bass), **West Coast / G-Funk**, **Neo-Soul / Smooth** (`m9`/`maj9` rolled Rhodes & laid-back pocket), **Modern R&B**, and **Upbeat R&B / Pop-Soul** — with minimal, non-orchestral track selection on *Full Band*.
+- **More Creative Electronic / House Takes:** Hybrid neural keyboard phrasing on alternate takes (while preserving the iconic *Piano House* piano), plus expanded per-take GM synth palette rotation (*Polysynth*, *Sweep Pad*, *Halo Pad*, *Crystal Pluck*, *Atmosphere*, *Synth Strings 1/2*, *Synth Brass 1/2*, *Fifths/Calliope/Charang/Acid Leads*, *DX Piano*, *Clavinet*).
+- **Tempo- & Genre-Adaptive Brass/Horns (`ta-ta-TAA` 3-Note Riffs) + Tamed Flute Counterpoint:** Trumpets, saxophones, and horn sections now adapt automatically to tempo and genre — playing crisp 3-note moving horn riffs (`ta-ta-TAA` across 3 distinct in-scale pitches), syncopated stabs, and turnaround hits on upbeat grooves (`≥104 BPM`, including swung monophonic Blues Shuffle sax with 4 rotating per-take phrasing styles), and warm, low-velocity sustained swells on ballads and slow/ambient tracks (`<86 BPM`), gated by song section. Flute parts now breathe with longer phrase rests and intentional call-and-response spacing.
+- **Full 120-Instrument General MIDI Library (`000`–`119`) & Richer Electronic Palettes:** Expanded the per-track instrument selector from 43 to all **120 musical GM1 instruments** (excluding only the 8 Sound Effects `120–127`), and expanded Electronic/Dance subgenres and Synth blends with dynamic per-take timbral rotation (*Polysynth*, *Sweep Pad*, *Halo Pad*, *Crystal Pluck*, *Atmosphere*, *Synth Strings 1/2*, *Synth Brass 1/2*, *Fifths/Calliope/Charang/Acid Leads*, *DX Piano*, *Clavinet*).
+- **Bugfixes & Quality-of-Life:**
+  - *Imported Melody Lock, Bit-Exact Preservation & Section-Aware Harmonization:* Imported MIDI melodies now stay permanently locked (`🔒`) across generations and preserve 100% of their original notes, micro-timing, velocities, and CCs untouched, while feeding detected section boundaries (`section_starts`) into the melodic harmonizer for stronger cadences and form alignment. Unlocking the padlock (or deleting the imported melody track) automatically clears it so **GENERATE SONG** composes a fresh song from scratch.
+  - *MIDI Export Options for Track Volumes (`CC7`) & Instrument Changes (`Program Change`):* Choose in **Options** next to Export whether exported MIDI files (full arrangement, drag-and-drop, and single tracks) include track mixer volumes (`CC7`) and instrument `Program Change` messages — ideal when routing straight into pre-configured DAW templates or Kontakt/Omnisphere patches.
+  - *Piano Roll & Main Window `Undo` Fix:* Fixed both the Piano Roll `Undo` button (immediate visual update when adding/deleting notes) and the main studio `Undo` button (now saves a pre-edit snapshot on **Apply & Close** so Piano Roll edits can be undone from the main window).
+  - *Ambient Bass, Progression Sync & Inline `BAR · BEAT · DIV` Edit:* Fixed Ambient bass (`Calm/Meditative`, `Dreamy`, etc.) to follow real chord roots/inversions smoothly instead of anchoring on the tonic, synchronized **`Edit chords…`** with the active timeline progression, and added double-click inline editing on **`BAR · BEAT · DIV`**.
 
 ### v1.5.3
 - **Full CC11 (Expression) & CC1 (ModWheel) Coverage:** Choir/Voices, Grand Piano, and Guitar Answers now receive smooth, section-driven CC11 & CC1 curves just like Strings and Winds.
@@ -104,7 +117,7 @@ The entire interface has been redesigned from the ground up into a **modern, res
 
 Everything you need to go from a blank idea to a multi-track arrangement is laid out in one view:
 
-- **Song Controls & Rotary Knobs:** Choose from curated genres (*Pop, Rock, Jazz, Blues, Electronic / House, Cinematic / Film, Ambient*), ~50 moods/feels, 7 scales, and song lengths from 4 to 128 bars. Dial in **Melodic Density**, **Key** (interactive Circle of Fifths), **Creativity** (from studio-safe to bold runs), and **Harmony** (from clean triads to rich extensions & passing chords). Double-click any knob readout to type an exact value.
+- **Song Controls & Rotary Knobs:** Choose from curated genres (*Pop, Rock, Jazz, Blues, Electronic / House, Cinematic / Film, Ambient, Hip-Hop / Rap, R&B / Neo-Soul*), 55+ moods/feels, 8 scales (including *Lydian*), and song lengths from 4 to 128 bars. Dial in **Melodic Density**, **Key** (interactive Circle of Fifths), **Creativity** (from studio-safe to bold runs), and **Harmony** (from clean triads to rich extensions & passing chords). Double-click any knob readout to type an exact value.
 - **Two Clear Composition Workflows (`GENERATE SONG` / `REGENERATE` vs `+ SINGLE INSTRUMENT`):** Press **`GENERATE SONG`** (emerald) to compose four complete multi-track takes (`T1`–`T4`) at once using the checked **`INSTRUMENTS FOR GENERATE SONG`**, or click **`+ SINGLE INSTRUMENT`** (cyan) right beside it to compose one instrument at a time with your chosen articulation — even starting from a blank project following your **Edit chords…** progression. Lock any track (`🔒`) you love and `GENERATE SONG` automatically turns into amber **`REGENERATE`**, orchestrating 4 full-band takes around your locked parts. Use **Compare A/B** (`F5`–`F8`) to switch takes seamlessly on the exact same beat.
 - **Multi-Track Mixer, Per-Track Delete & Live Editing:** Each track lane lets you swap GM instruments/drum kits, adjust perceptual volume faders, **Mute (`M`)**, **Solo (`S`)**, **Lock (`🔒`)**, open the **Piano Roll (`EDIT`)**, drag/save **`MID`**, or remove unwanted tracks in one click with the **Trash (`🗑`)** icon.
 - **Layering with `+ SINGLE INSTRUMENT`:** Need a French Horn counter-melody, a legato String Ensemble pad, or a plucked Nylon Guitar arpeggio? Click **`+ SINGLE INSTRUMENT`** next to `GENERATE SONG`, pick the instrument and articulation, and the neural engine arranges it in harmony with your existing tracks or chord progression.
@@ -213,9 +226,9 @@ flowchart LR
 | **Disk** | ~2.2 GB for the app + space for projects | SSD |
 
 1. Choose your installer from the [latest release](https://github.com/maurizioorani/AiOrchestrator/releases/latest) and run it (no administrator rights required; no internet connection needed after install):
-   - **`AIOrchestrator-Setup-1.5.3.exe` (Standard):** includes both the **Live HQ Natural SoundFont GM** and **TimGM6mb** for rich, realistic built-in preview right out of the box.
-   - **`AIOrchestrator-Setup-1.5.3-Lite.exe` (Lite):** lightweight download with **TimGM6mb** only — ideal for faster downloads or if you route MIDI straight into your DAW's own virtual instruments (or load your own `.sf2` via **Default SF2…**).
-2. Open **AI Orchestrator 1.5.3**, pick a genre and mood (or shape your chords in **Edit chords…**), and press **GENERATE SONG** (or build track-by-track with **+ SINGLE INSTRUMENT**).
+   - **`AIOrchestrator-Setup-1.5.5.exe` (Standard):** includes both the **Live HQ Natural SoundFont GM** and **TimGM6mb** for rich, realistic built-in preview right out of the box.
+   - **`AIOrchestrator-Setup-1.5.5-Lite.exe` (Lite):** lightweight download with **TimGM6mb** only — ideal for faster downloads or if you route MIDI straight into your DAW's own virtual instruments (or load your own `.sf2` via **Default SF2…**).
+2. Open **AI Orchestrator 1.5.5**, pick a genre and mood (or shape your chords in **Edit chords…**), and press **GENERATE SONG** (or build track-by-track with **+ SINGLE INSTRUMENT**).
 3. Audition all four takes, tweak notes and draw CC curves in the **Piano Roll**, lock your favorite parts to **REGENERATE** around them, and drag the MIDI straight into your DAW.
 
 ---
