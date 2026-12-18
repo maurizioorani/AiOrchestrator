@@ -2,7 +2,7 @@
   <img src="assets/aiorchestrator_logo.png" alt="AI Orchestrator logo" width="110" />
 </p>
 
-<h1 align="center">AI Orchestrator 1.5.5</h1>
+<h1 align="center">AI Orchestrator 1.5.6</h1>
 
 <p align="center">
   <strong>A local AI arranging studio for Windows — built to spark musical ideas, not loops.</strong><br/>
@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://maurizioorani.github.io/AiOrchestrator/"><img alt="Audio Demos & Website" height="28" src="https://img.shields.io/badge/Website%20%26%20Demos-Listen%20Live-14B8A6?style=for-the-badge" /></a>
   &nbsp;
-  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-v1.5.5%20·%20Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
+  <a href="https://github.com/maurizioorani/AiOrchestrator/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Download-v1.5.6%20·%20Windows%2010%20%7C%2011-0078D6?style=for-the-badge" /></a>
   &nbsp;
   <img alt="Engine" height="28" src="https://img.shields.io/badge/Engine-Native%20C%2B%2B%20%2B%20CUDA-16A34A?style=for-the-badge" />
   &nbsp;
@@ -38,7 +38,11 @@ Think of it as a session band that never gets tired of saying *"what if we tried
 
 ---
 
-## Changelog — Recent Updates (v1.5.1 – v1.5.5)
+## Changelog — Recent Updates (v1.5.1 – v1.5.6)
+
+### v1.5.6
+- **Hip-Hop / Rap & R&B / Neo-Soul Refinement:** Improved groove phrasing, harmonic balance, and instrument polish across Rap and R&B arrangements.
+- **Edit Chords `New ideas` & Genre Presets:** `New ideas` now keeps the currently selected preset active across all genres (varying only the chord progression), with dedicated Rap and R&B preset banks.
 
 ### v1.5.5
 - **Much Lighter, Faster & More Responsive Studio:** Major zero-compromise performance overhaul across both UI and AI engine — persistent offscreen back-buffer with `rcPaint` clipping, header-only fast-path on 40 ms LCD ticks, `O(n)` precomputed timeline note cache, lock-free atomic mixer faders (zero audio dropouts while dragging), async background `link.mid` export, persistent `llama_batch` inference, calibrated pianist candidate threshold, and silent background CUDA/model warm-up on startup.
@@ -226,9 +230,9 @@ flowchart LR
 | **Disk** | ~2.2 GB for the app + space for projects | SSD |
 
 1. Choose your installer from the [latest release](https://github.com/maurizioorani/AiOrchestrator/releases/latest) and run it (no administrator rights required; no internet connection needed after install):
-   - **`AIOrchestrator-Setup-1.5.5.exe` (Standard):** includes both the **Live HQ Natural SoundFont GM** and **TimGM6mb** for rich, realistic built-in preview right out of the box.
-   - **`AIOrchestrator-Setup-1.5.5-Lite.exe` (Lite):** lightweight download with **TimGM6mb** only — ideal for faster downloads or if you route MIDI straight into your DAW's own virtual instruments (or load your own `.sf2` via **Default SF2…**).
-2. Open **AI Orchestrator 1.5.5**, pick a genre and mood (or shape your chords in **Edit chords…**), and press **GENERATE SONG** (or build track-by-track with **+ SINGLE INSTRUMENT**).
+   - **`AIOrchestrator-Setup-1.5.6.exe` (Standard):** includes both the **Live HQ Natural SoundFont GM** and **TimGM6mb** for rich, realistic built-in preview right out of the box.
+   - **`AIOrchestrator-Setup-1.5.6-Lite.exe` (Lite):** lightweight download with **TimGM6mb** only — ideal for faster downloads or if you route MIDI straight into your DAW's own virtual instruments (or load your own `.sf2` via **Default SF2…**).
+2. Open **AI Orchestrator 1.5.6**, pick a genre and mood (or shape your chords in **Edit chords…**), and press **GENERATE SONG** (or build track-by-track with **+ SINGLE INSTRUMENT**).
 3. Audition all four takes, tweak notes and draw CC curves in the **Piano Roll**, lock your favorite parts to **REGENERATE** around them, and drag the MIDI straight into your DAW.
 
 ---
