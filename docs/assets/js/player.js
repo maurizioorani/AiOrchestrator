@@ -21,7 +21,7 @@ const strokes={
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path '+(paths[k]?'':'fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" ')+'d="'+(paths[k]||strokes[k])+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 document.querySelectorAll('.track-total').forEach(el=>el.textContent=DEMOS.length)
-const colors={hiphop:'#ffd046',rnb:'#ff5987',jazz:'#ff803c',rock:'#ff5155',blues:'#5aa7ff',electronic:'#b591ff',cinematic:'#ffbc3f',ambient:'#62ded4',pop:'#ff8fb7'}
+const colors={hiphop:'#ffd046',rnb:'#ff5987',jazz:'#ff803c',rock:'#ff5155',blues:'#5aa7ff',funk:'#3fd08a',electronic:'#b591ff',cinematic:'#ffbc3f',ambient:'#62ded4',pop:'#ff8fb7'}
 const accent=d=>d.art==='rap'?'#c4e632':colors[d.filter]
 const cover=d=>'assets/covers/'+(d.art||d.filter)+'.jpg'
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
