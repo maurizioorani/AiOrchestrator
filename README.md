@@ -91,6 +91,10 @@ Open the **Piano Roll Editor** by double-clicking any track or pressing its **`E
 
 ### Arrange Window (`Arrange`)
 
+<p align="center">
+  <img src="assets/readme_arrange_16.png" alt="AI MIDI Orchestrator Arrange window: instruments by section, with the energy curve" width="94%" />
+</p>
+
 Open it with the **`Arrange`** button next to **`Edit chords...`** (or by right-clicking the timeline):
 
 - **Grid:** left-click a cell to turn a part off or on in that section; right-click for *As written*, *Silent*, *Fill its silent bars*, *From Take 1–4* and *Rewrite this section (AI)*.
