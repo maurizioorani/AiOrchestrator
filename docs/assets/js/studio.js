@@ -8,15 +8,15 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   let current = 0
   const screenCopy = {
-    'overview.jpg': {
+    'overview_17.jpg': {
       line: get('studioLine').textContent,
       features: [
         ['Multitrack MIDI', 'The audio is a preview. You get a separate MIDI track for each instrument, so you can swap sounds or rewrite a single part.'],
         ['Arranged by genre', 'Each genre guides the rhythm, harmony and phrasing. In trap, the 808 follows the kick. In neo-soul, the keys roll through ninth chords.'],
-        ['A hybrid neural engine', 'A 71.5M-parameter neural model works with genre-specific arranging rules. LoRA fine-tuning on real piano performances shapes the keyboard parts.']
+        ['Players with feeling', 'Strings breathe, guitars are strummed and picked, horns punch. Nobody sits stiffly on the grid.']
       ]
     },
-    'studio.png': {
+    'studio_17.png': {
       line: 'Compare four takes on the same beat, lock your favourite parts and regenerate the rest of the band.',
       features: [
         ['Compare takes', 'Switch between four arrangements without losing your place. Solo the bass or mute the drums to hear how the parts fit together.'],
@@ -24,7 +24,15 @@
         ['Drag MIDI into your DAW', 'Drag the MID button on a track to move one part into your session. Use Export MIDI to bring in the entire arrangement.']
       ]
     },
-    'piano.png': {
+    'arrange_17.png': {
+      line: 'Decide who plays where, and draw the energy of the whole song.',
+      features: [
+        ['Draw the energy', 'Raise the curve and more players join in with a stronger touch. Lower it and the band thins out. Your faders stay where you put them.'],
+        ['Choose the players', 'Pick who plays in each section, from a bare intro to a full last chorus.'],
+        ['Mix the takes', 'Borrow a part from another take, or ask for a new theme and keep the rest of the band.']
+      ]
+    },
+    'piano_17.png': {
       line: 'Double-click a track to open the Piano Roll. Adjust pitch, timing and dynamics while the arrangement plays.',
       features: [
         ['Edit individual notes', 'Drag a note to change its pitch or timing. Pull the right edge to change how long it rings.'],
@@ -32,12 +40,20 @@
         ['Draw expression', 'Adjust note velocity or draw MIDI curves for expression, modulation and sustain. Hold Shift while dragging to create a straight ramp.']
       ]
     },
-    'chords.png': {
+    'chords_17.png': {
       line: 'Build your chord progression and song structure first. The band will follow your changes.',
       features: [
         ['Choose the harmony', 'Pick chords from the circle of fifths. Try a major ninth or change the bass note, then click the chord to hear its voicing.'],
         ['Add passing chords', 'Split a bar into two or three chords. Try a short turnaround in the last bar before the chorus.'],
         ['Shape the song', 'Drag section boundaries to extend a verse or shorten a bridge. Start playback from any bar to check the transition.']
+      ]
+    },
+    'link_17.png': {
+      line: 'Let the band play your own instruments inside your DAW, with the included VST3 plugin.',
+      features: [
+        ['Saved in your project', 'The take is stored inside the DAW project. Reopen it and it plays the same take, even with the app closed.'],
+        ['Live Link or Frozen', 'Follow the app while you try ideas, or freeze the take you want to keep.'],
+        ['Play from anywhere', 'Start in the middle of the song: held notes and pedal are already in place.']
       ]
     }
   }
@@ -68,6 +84,7 @@
     current = (index + tabs.length) % tabs.length
     const active = tabs[current]
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab === active)))
+    tabs[0].parentElement.scrollLeft = active.offsetLeft - 60
     preview.src = enlarged.src = 'assets/screenshots/' + active.dataset.src
     preview.alt = enlarged.alt = active.dataset.alt
     get('shotName').textContent = active.textContent

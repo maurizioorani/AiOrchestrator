@@ -22,7 +22,7 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path '+(paths[k]?'':
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 document.querySelectorAll('.track-total').forEach(el=>el.textContent=DEMOS.length)
 const colors={hiphop:'#ffd046',rnb:'#ff5987',jazz:'#ff803c',rock:'#ff5155',blues:'#5aa7ff',funk:'#3fd08a',electronic:'#b591ff',cinematic:'#ffbc3f',ambient:'#62ded4',pop:'#ff8fb7'}
-const accent=d=>d.art==='rap'?'#c4e632':colors[d.filter]
+const accent=d=>['rap','hiphop_knight_shift'].includes(d.art)?'#c4e632':colors[d.filter]
 const cover=d=>'assets/covers/'+(d.art||d.filter)+'.jpg'
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
 const genre=f=>f==='hiphop'?'Hip-Hop':f==='rnb'?'R&B':f[0].toUpperCase()+f.slice(1)
